@@ -1,0 +1,46 @@
+name: Weekly Gemini Analysis
+
+on:
+  schedule:
+    - cron: '0 6 * * 1,5' # Pazartesi ve Cuma 06:00 UTC (hafta içi ve hafta sonu maçları)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ai-analysis
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - run: pip install firebase-admin requests
+
+      - name: Generate analyses
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/ai_generate.py
+
+      - name: Commit analyses
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis/ai_analysis.json
+          git diff --cached --quiet && exit 0
+          git commit -m "chore(ai): weekly match analyses"
+          git pull --rebase --autostash origin main
+          git push origin HEAD:main
+
+      # GITHUB_TOKEN ile yapılan push diğer workflow'ları tetiklemez: senkron burada çalışır
+      - name: Sync to Firestore
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: python scripts/sync_engine.py

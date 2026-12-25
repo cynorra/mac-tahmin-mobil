@@ -15,12 +15,19 @@ Answer with ONLY a JSON array, one object per match:
 Matches:
 """
 
-def main():
-    fixtures = [f for f in fetch_espn_fixtures_for_dates(date_offsets=range(8)) if f['status'] == 'SCHEDULED']
-    lines = []
-    for f in fixtures:
+def upcoming_matches():
+    """Önümüzdeki 8 günün oynanmamış maçları: (id, istem satırı)."""
+    matches = []
+    for f in fetch_espn_fixtures_for_dates(date_offsets=range(8)):
+        if f['status'] != 'SCHEDULED':
+            continue
         kickoff = datetime.datetime.fromtimestamp(f['matchTimestamp'], datetime.timezone.utc)
-        lines.append(f"{f['id']} | {kickoff:%Y-%m-%d %H:%M} UTC | {f['leagueName']} | {f['homeTeamName']} vs {f['awayTeamName']}")
+        matches.append((f['id'], f"{f['id']} | {kickoff:%Y-%m-%d %H:%M} UTC | {f['leagueName']} | "
+                                 f"{f['homeTeamName']} vs {f['awayTeamName']}"))
+    return matches
+
+def main():
+    lines = [line for _, line in upcoming_matches()]
     path = os.path.join(os.path.dirname(__file__), "..", "analysis", "prompt.txt")
     with open(path, "w", encoding="utf-8") as out:
         out.write(HEADER + "\n".join(lines) + "\n")
