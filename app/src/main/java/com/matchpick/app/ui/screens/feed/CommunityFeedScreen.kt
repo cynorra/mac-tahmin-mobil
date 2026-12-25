@@ -1,5 +1,6 @@
 package com.matchpick.app.ui.screens.feed
 
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -42,6 +43,8 @@ import com.matchpick.app.ui.theme.MatchPickPalette
 @Immutable
 data class PostUiModel(
     val id: String,
+    val authorId: String = "",
+    val isOwn: Boolean = false,
     val authorName: String,
     val authorPhotoUrl: String,
     val text: String,
@@ -57,6 +60,8 @@ fun CommunityFeedScreen(
     trendingTags: List<String> = emptyList(),
     onSendPost: (String) -> Unit,
     onLikePost: (String) -> Unit,
+    onReportPost: (String) -> Unit,
+    onBlockAuthor: (String) -> Unit,
     adUnitId: String,
     onRegionSelected: (String) -> Unit = {},
     modifier: Modifier = Modifier
@@ -244,7 +249,9 @@ fun CommunityFeedScreen(
                 ) { index, post ->
                     PostCard(
                         post = post,
-                        onLike = { onLikePost(post.id) }
+                        onLike = { onLikePost(post.id) },
+                        onReport = { onReportPost(post.id) },
+                        onBlock = { onBlockAuthor(post.authorId) }
                     )
 
                     if (index > 0 && (index + 1) % 3 == 0) {
@@ -348,6 +355,8 @@ fun CommunityFeedScreen(
 fun PostCard(
     post: PostUiModel,
     onLike: () -> Unit,
+    onReport: () -> Unit,
+    onBlock: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Surface(
@@ -455,6 +464,29 @@ fun PostCard(
                             fontWeight = FontWeight.Bold,
                             color = if (post.isLiked) MatchPickPalette.CrimsonLive else MatchPickPalette.TextSecondary
                         )
+                    }
+                }
+
+                if (!post.isOwn) {
+                    var menuOpen by remember { mutableStateOf(false) }
+                    Box {
+                        IconButton(onClick = { menuOpen = true }, modifier = Modifier.size(32.dp)) {
+                            Icon(
+                                imageVector = Icons.Default.MoreVert,
+                                contentDescription = stringResource(R.string.post_options),
+                                tint = MatchPickPalette.TextMuted
+                            )
+                        }
+                        DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.post_report)) },
+                                onClick = { menuOpen = false; onReport() }
+                            )
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.post_block_user)) },
+                                onClick = { menuOpen = false; onBlock() }
+                            )
+                        }
                     }
                 }
             }

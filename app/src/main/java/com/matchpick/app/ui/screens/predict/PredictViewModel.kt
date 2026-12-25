@@ -134,7 +134,9 @@ class PredictViewModel @Inject constructor(
         val matchedFixture = currentState.fixtures.find { it.id == fixtureId }
             ?: return PredictionOutcome.ALREADY_SELECTED
 
-        if (matchedFixture.isLocked) {
+        val kickedOff = matchedFixture.matchTimestamp > 0L &&
+            matchedFixture.matchTimestamp * 1000L <= System.currentTimeMillis()
+        if (matchedFixture.isLocked || kickedOff) {
             return PredictionOutcome.LOCKED
         }
 

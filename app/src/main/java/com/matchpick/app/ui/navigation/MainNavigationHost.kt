@@ -367,6 +367,8 @@ fun MainNavigationHost(
                             haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                             feedViewModel.toggleLike(id)
                         },
+                        onReportPost = { id -> feedViewModel.reportPost(id) },
+                        onBlockAuthor = { id -> feedViewModel.blockAuthor(id) },
                         onRegionSelected = { region -> feedViewModel.loadFeed(region) },
                         adUnitId = adUnitId
                     )

@@ -32,9 +32,12 @@ service cloud.firestore {
       allow create: if isOwner(userId)
                     && (!('totalPoints' in request.resource.data) || request.resource.data.totalPoints == 0)
                     && (!('currentStreak' in request.resource.data) || request.resource.data.currentStreak == 0)
-                    && (!('bestStreak' in request.resource.data) || request.resource.data.bestStreak == 0);
+                    && (!('bestStreak' in request.resource.data) || request.resource.data.bestStreak == 0)
+                    && !('referralRewarded' in request.resource.data);
       allow update: if isOwner(userId)
-                    && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['totalPoints', 'currentStreak', 'bestStreak']);
+                    && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['totalPoints', 'currentStreak', 'bestStreak', 'referralRewarded'])
+                    && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['referredBy'])
+                        || !('referredBy' in resource.data));
       allow delete: if isOwner(userId); // hesap silme (uygulama ici)
     }
 
@@ -45,12 +48,20 @@ service cloud.firestore {
     match /feed_posts/{postId} {
       allow read: if true;
       allow create: if isAuthenticated()
+                    && request.resource.data.authorId == request.auth.uid
                     && request.resource.data.text is string
                     && request.resource.data.text.size() > 0
                     && request.resource.data.text.size() <= 300;
       allow update: if isAuthenticated()
                     && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likesCount', 'likedBy']);
       allow delete: if isAuthenticated() && (resource.data.authorId == request.auth.uid || request.auth.token.admin == true);
+    }
+
+    // Gonderi sikayetleri: kullanici yalnizca kendi adina olusturur, okuma sadece konsol/admin
+    match /feed_reports/{reportId} {
+      allow create: if isAuthenticated()
+                    && request.resource.data.reporterId == request.auth.uid
+                    && reportId == request.resource.data.postId + '_' + request.auth.uid;
     }
 
     // 5. Tahminler (Predictions):
@@ -63,12 +74,14 @@ service cloud.firestore {
                     && predictionId == request.resource.data.fixtureId + '_' + request.auth.uid
                     && request.resource.data.userId == request.auth.uid
                     && request.resource.data.pick in ['1', 'X', '2']
-                    && request.resource.data.status == 'PENDING';
+                    && request.resource.data.status == 'PENDING'
+                    && request.resource.data.createdAt == request.time;
       // Sadece bekleyen tahminde seçim değiştirilebilir; durum/sahip/maç alanları sabit
       allow update: if isAuthenticated()
                     && resource.data.userId == request.auth.uid
                     && resource.data.status == 'PENDING'
                     && request.resource.data.pick in ['1', 'X', '2']
+                    && request.resource.data.createdAt == request.time
                     && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pick', 'createdAt']);
       allow delete: if isAuthenticated() && resource.data.userId == request.auth.uid; // hesap silme
     }

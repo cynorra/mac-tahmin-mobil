@@ -80,7 +80,7 @@
     <string name="btn_copy">Copy</string>
     <string name="btn_share">Share</string>
     <string name="ref_code_copied">Referral code copied to clipboard!</string>
-    <string name="share_referral_text">Join me on MatchPick with my referral code %1$s to get +25 bonus points! Download: https://matchpick.app</string>
+    <string name="share_referral_text">Join me on MatchPick! Install from this link and sign in to get +25 bonus points (code %1$s): https://play.google.com/store/apps/details?id=com.cynnorra.matchpick&amp;referrer=ref_code%%3D%1$s</string>
     <string name="your_position_label">Your Position</string>
 
     <!-- Profile & Settings -->
@@ -190,4 +190,7 @@
     <string name="mod_err_spam">Posts cannot contain links, ads or contact info.</string>
     <string name="mod_err_profanity">Content violates community guidelines.</string>
     <string name="ad_timeout_error">Timed out reaching ad servers. Please try again.</string>
+    <string name="post_options">Post options</string>
+    <string name="post_report">Report post</string>
+    <string name="post_block_user">Block user</string>
 </resources>

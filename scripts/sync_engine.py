@@ -82,7 +82,6 @@ def fetch_espn_fixtures_for_dates(date_offsets=(0, 1, 2, 3, 4)):
     seen_ids = set()
     headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
     now_utc = datetime.datetime.now(datetime.timezone.utc)
-    cutoff_past = int((now_utc - datetime.timedelta(hours=6)).timestamp())
 
     for offset in date_offsets:
         target_dt = now_utc + datetime.timedelta(days=offset)
@@ -120,10 +119,6 @@ def fetch_espn_fixtures_for_dates(date_offsets=(0, 1, 2, 3, 4)):
                     status_type = (ev.get('status') or {}).get('type') or {}
                     state = status_type.get('state', 'pre')
                     completed = bool(status_type.get('completed', False))
-
-                    # Skip matches that already finished more than 6 hours ago
-                    if completed and timestamp < cutoff_past:
-                        continue
 
                     seen_ids.add(ev_id)
                     venue = (comp.get('venue') or {}).get('fullName') or 'Main Stadium'
@@ -207,7 +202,14 @@ def fetch_fallback_sportsdb_fixtures():
     return fixtures
 
 def main():
-    fixtures = fetch_espn_fixtures_for_dates(date_offsets=(0, 1, 2, 3, 4))
+    # Geçmiş günler de çekilir: son çalışmadan sonra biten maçlar da puanlanabilsin
+    all_fixtures = fetch_espn_fixtures_for_dates(date_offsets=(-3, -2, -1, 0, 1, 2, 3, 4))
+    results = {
+        f['id']: {'result': f['result_pick'], 'kickoff': f['matchTimestamp']}
+        for f in all_fixtures if f.get('status') == 'FINISHED' and f.get('result_pick')
+    }
+    cutoff_past = int(datetime.datetime.now(datetime.timezone.utc).timestamp()) - 6 * 3600
+    fixtures = [f for f in all_fixtures if not (f['status'] == 'FINISHED' and f['matchTimestamp'] < cutoff_past)]
     if not fixtures:
         fixtures = fetch_fallback_sportsdb_fixtures()
 
@@ -265,25 +267,33 @@ def main():
 
             # Resolve completed predictions via score_calculator
             try:
-                from score_calculator import resolve_matches_and_award_points
-                resolve_matches_and_award_points(today_str)
+                from score_calculator import resolve_matches_and_award_points, award_referral_bonuses
+                resolve_matches_and_award_points(results)
+                award_referral_bonuses()
             except Exception as sc_err:
                 print(f"Score calculator note: {sc_err}")
 
-            # Send free FCM notification
-            try:
-                msg = messaging.Message(
-                    data={
-                        "title": "MatchPick Live Fixtures",
-                        "body": "Today's Champions League and top league fixtures are live. Make your picks now.",
-                        "action": "OPEN_PREDICTIONS"
-                    },
-                    topic="all_users"
-                )
-                res = messaging.send(msg)
-                print(f"FCM Notification sent: {res}")
-            except Exception as fcm_err:
-                print(f"FCM Notification skipped: {fcm_err}")
+            # Günde en fazla bir bildirim (08:00 UTC sonrası, o gün maç varsa)
+            now = datetime.datetime.now(datetime.timezone.utc)
+            has_match_today = any(
+                datetime.datetime.fromtimestamp(f['matchTimestamp'], datetime.timezone.utc).date() == now.date()
+                and f.get('status') == 'SCHEDULED' for f in fixtures)
+            already_sent = (bundle_ref.get().to_dict() or {}).get("notifiedAt")
+            if now.hour >= 8 and has_match_today and not already_sent:
+                try:
+                    msg = messaging.Message(
+                        data={
+                            "title": "MatchPick Live Fixtures",
+                            "body": "Today's matches are ready. Make your picks now.",
+                            "action": "OPEN_PREDICTIONS"
+                        },
+                        topic="all_users"
+                    )
+                    res = messaging.send(msg)
+                    bundle_ref.set({"notifiedAt": firestore.SERVER_TIMESTAMP}, merge=True)
+                    print(f"FCM Notification sent: {res}")
+                except Exception as fcm_err:
+                    print(f"FCM Notification skipped: {fcm_err}")
 
         except Exception as fb_err:
             print(f"Firestore sync warning: {fb_err}")

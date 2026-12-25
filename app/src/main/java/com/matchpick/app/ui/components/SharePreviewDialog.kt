@@ -123,7 +123,7 @@ fun SharePreviewDialog(
                                     fixture.homeTeamName,
                                     fixture.awayTeamName,
                                     referralCode,
-                                    "https://matchpick.app/invite?ref=$referralCode"
+                                    "https://play.google.com/store/apps/details?id=com.cynnorra.matchpick&referrer=ref_code%3D$referralCode"
                                 )
                                 shareManager.shareToWhatsApp(bmp, message)
                                 activity?.let { act -> AdMobManager.showInterstitial(act) {} }
@@ -143,7 +143,7 @@ fun SharePreviewDialog(
                     IconButton(
                         onClick = {
                             generatedBitmap?.let { bmp ->
-                                val link = "https://matchpick.app/invite?ref=$referralCode"
+                                val link = "https://play.google.com/store/apps/details?id=com.cynnorra.matchpick&referrer=ref_code%3D$referralCode"
                                 shareManager.shareGeneric(
                                     shareManager.saveBitmapToCache(bmp),
                                     link

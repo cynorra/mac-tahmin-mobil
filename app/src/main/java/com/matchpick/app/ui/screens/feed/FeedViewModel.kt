@@ -1,5 +1,7 @@
 package com.matchpick.app.ui.screens.feed
 
+import android.content.Context
+import dagger.hilt.android.qualifiers.ApplicationContext
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.firebase.auth.FirebaseAuth
@@ -28,7 +30,8 @@ class FeedViewModel @Inject constructor(
     private val firestore: FirebaseFirestore,
     private val auth: FirebaseAuth,
     private val analyticsTracker: AnalyticsTracker,
-    private val fixtureRepository: FixtureRepository
+    private val fixtureRepository: FixtureRepository,
+    @ApplicationContext context: Context
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(
@@ -39,6 +42,34 @@ class FeedViewModel @Inject constructor(
         )
     )
     val uiState: StateFlow<FeedUiState> = _uiState.asStateFlow()
+
+    private val moderationPrefs = context.getSharedPreferences("feed_moderation", Context.MODE_PRIVATE)
+
+    private fun hidden(key: String): Set<String> = moderationPrefs.getStringSet(key, emptySet()).orEmpty()
+
+    private fun hide(key: String, value: String) {
+        moderationPrefs.edit().putStringSet(key, hidden(key) + value).apply()
+        _uiState.update { state -> state.copy(posts = state.posts.filterNot(::isHidden)) }
+    }
+
+    private fun isHidden(post: PostUiModel) =
+        post.id in hidden("posts") || post.authorId in hidden("authors")
+
+    fun reportPost(postId: String) {
+        hide("posts", postId)
+        val uid = auth.currentUser?.uid ?: return
+        viewModelScope.launch(Dispatchers.IO) {
+            runCatching {
+                firestore.collection("feed_reports").document("${postId}_$uid")
+                    .set(mapOf("postId" to postId, "reporterId" to uid, "createdAt" to FieldValue.serverTimestamp()))
+                    .await()
+            }
+        }
+    }
+
+    fun blockAuthor(authorId: String) {
+        if (authorId.isNotBlank()) hide("authors", authorId)
+    }
 
     private var cachedFixtures: List<FixtureEntity> = emptyList()
 
@@ -97,6 +128,8 @@ class FeedViewModel @Inject constructor(
 
                 PostUiModel(
                     id = id,
+                    authorId = doc.getString("authorId").orEmpty(),
+                    isOwn = doc.getString("authorId") == currentUid,
                     authorName = authorName,
                     authorPhotoUrl = authorPhoto,
                     text = text,
@@ -106,7 +139,7 @@ class FeedViewModel @Inject constructor(
                     attachedPrediction = attachedPick
                 )
             }
-            list
+            list.filterNot(::isHidden)
         } catch (e: Exception) {
             android.util.Log.w("FeedViewModel", "Firestore feed fetch error: ${e.message}")
             emptyList()
@@ -123,6 +156,8 @@ class FeedViewModel @Inject constructor(
 
         val newPost = PostUiModel(
             id = "local_${System.currentTimeMillis()}",
+            authorId = authorId,
+            isOwn = true,
             authorName = authorName,
             authorPhotoUrl = authorPhoto,
             text = content,

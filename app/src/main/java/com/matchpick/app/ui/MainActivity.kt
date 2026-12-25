@@ -73,8 +73,6 @@ class MainActivity : ComponentActivity() {
         // WorkManager periyodik senkronizasyon planla
         DailySyncWorker.schedule(this)
 
-        // Deep Link kontrolü
-        handleAppLinks(intent)
 
         // Anonim / Misafir oturumunu başlat ve Google Ads Analytics oturumunu logla
         val auth = com.google.firebase.auth.FirebaseAuth.getInstance()
@@ -230,18 +228,4 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    override fun onNewIntent(intent: Intent) {
-        super.onNewIntent(intent)
-        handleAppLinks(intent)
-    }
-
-    private fun handleAppLinks(intent: Intent?) {
-        val data = intent?.data ?: return
-        if (data.host == "matchpick.app" && data.path?.startsWith("/invite") == true) {
-            val refCode = data.getQueryParameter("ref")
-            if (!refCode.isNullOrEmpty()) {
-                analyticsTracker.logShareEvent("app_link_opened", refCode)
-            }
-        }
-    }
 }
