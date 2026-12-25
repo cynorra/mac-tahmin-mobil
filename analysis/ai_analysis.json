@@ -1,1 +1,72 @@
-[]
+[
+  {
+    "id": "espn_401878737",
+    "pick": "1",
+    "confidence": 48,
+    "en": "Villa arrive after a 2-0 win at Chelsea and are on a long unbeaten league run. Leeds are fifth and in good shape too, so this looks close, with home advantage tipping it slightly.",
+    "tr": "Villa, Chelsea'yi deplasmanda 2-0 yenerek geliyor ve ligde uzun süredir kaybetmiyor. Leeds de beşinci sırada ve formda; dengeli bir maçta ev sahibi avantajı bir adım öne çıkarıyor."
+  },
+  {
+    "id": "espn_401879197",
+    "pick": "X",
+    "confidence": 40,
+    "en": "Everton have gone six games without a win, while Sunderland are unbeaten in three. Little separates them in the table, so a draw looks likely.",
+    "tr": "Everton altı maçtır kazanamıyor, Sunderland ise üç maçtır yenilmiyor. Tabloda aralarındaki fark küçük; beraberlik olası görünüyor."
+  },
+  {
+    "id": "espn_401878734",
+    "pick": "2",
+    "confidence": 52,
+    "en": "Brighton are third, have won their last two and are among the league's top scorers. Fulham have only two league wins and a weak home record.",
+    "tr": "Brighton üçüncü sırada, son iki maçını kazandı ve ligin en golcü takımlarından. Fulham'ın ligde yalnızca iki galibiyeti var ve iç saha karnesi zayıf."
+  },
+  {
+    "id": "espn_401879196",
+    "pick": "2",
+    "confidence": 60,
+    "en": "Ipswich have lost four league games in a row and have just changed their management. Brentford lost heavily last time but sit much higher in the table.",
+    "tr": "Ipswich ligde üst üste dört maç kaybetti ve teknik direktör değişikliği yaşadı. Brentford son maçında farklı yenilse de tabloda çok daha yukarıda."
+  },
+  {
+    "id": "espn_401878731",
+    "pick": "X",
+    "confidence": 36,
+    "en": "Tottenham are winless in four and Bournemouth have not won in their last four either. Bournemouth did win at this ground last season, so an even game is expected.",
+    "tr": "Tottenham dört maçtır kazanamıyor, Bournemouth da son dört maçında galibiyet alamadı. Bournemouth geçen sezon bu statta kazanmıştı; dengeli bir maç bekleniyor."
+  },
+  {
+    "id": "espn_401878733",
+    "pick": "2",
+    "confidence": 48,
+    "en": "Liverpool are fourth and beat Tottenham last weekend, though Virgil van Dijk is doubtful. Hull have been strong this season, which makes this far from a formality.",
+    "tr": "Liverpool dördüncü sırada ve geçen hafta Tottenham'ı yendi; ancak Virgil van Dijk'ın oynaması şüpheli. Hull bu sezon güçlü bir performans gösteriyor, maç kolay geçmeyebilir."
+  },
+  {
+    "id": "espn_401878732",
+    "pick": "2",
+    "confidence": 45,
+    "en": "Manchester City are second and unbeaten in five league games, and have won their last four against Newcastle. They did lose on their previous league visit to St James' Park.",
+    "tr": "Manchester City ikinci sırada, ligde beş maçtır yenilmiyor ve Newcastle ile son dört karşılaşmasını kazandı. Yine de St James' Park'taki son lig ziyaretinde kaybetmişti."
+  },
+  {
+    "id": "espn_401878736",
+    "pick": "2",
+    "confidence": 55,
+    "en": "Coventry are without a win in three and have conceded heavily this season. Chelsea lost their last match but have the stronger side and more wins.",
+    "tr": "Coventry üç maçtır kazanamıyor ve bu sezon çok gol yiyor. Chelsea son maçını kaybetse de daha güçlü kadroya ve daha fazla galibiyete sahip."
+  },
+  {
+    "id": "espn_401879195",
+    "pick": "X",
+    "confidence": 38,
+    "en": "Manchester United are bottom but have Matheus Cunha back. Nottingham Forest are unbeaten in five league games, so United will find it hard to take all three points.",
+    "tr": "Manchester United son sırada ama Matheus Cunha geri döndü. Nottingham Forest ligde beş maçtır yenilmiyor; United'ın üç puanı alması kolay görünmüyor."
+  },
+  {
+    "id": "espn_401878735",
+    "pick": "2",
+    "confidence": 68,
+    "en": "Leaders Arsenal have lost only once in 16 league games. Crystal Palace are near the bottom and have been conceding a lot, including late goals.",
+    "tr": "Lider Arsenal ligde 16 maçta yalnızca bir kez kaybetti. Crystal Palace düşme hattında ve özellikle son dakikalarda çok gol yiyor."
+  }
+]

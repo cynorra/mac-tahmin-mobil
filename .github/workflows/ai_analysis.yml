@@ -1,8 +1,9 @@
 name: Weekly Gemini Analysis
 
 on:
-  schedule:
-    - cron: '0 6 * * 1,5' # Pazartesi ve Cuma 06:00 UTC (hafta içi ve hafta sonu maçları)
+  # Zamanlama kapalı: ücretsiz Gemini anahtarında Google Arama yok. Faturalandırma açılınca geri ekleyin:
+  # schedule:
+  #   - cron: '0 6 * * 1,5'
   workflow_dispatch:
     inputs:
       model:
