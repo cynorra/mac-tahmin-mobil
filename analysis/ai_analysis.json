@@ -68,5 +68,607 @@
     "confidence": 68,
     "en": "Leaders Arsenal have lost only once in 16 league games. Crystal Palace are near the bottom and have been conceding a lot, including late goals.",
     "tr": "Lider Arsenal ligde 16 maçta yalnızca bir kez kaybetti. Crystal Palace düşme hattında ve özellikle son dakikalarda çok gol yiyor."
+  },
+  {
+    "id": "espn_401879190",
+    "pick": "X",
+    "confidence": 38,
+    "en": "Late-December table: Hull City 9th, 24 points, goals 22-16; Leeds United 5th, 27 points, goals 22-12. This looks evenly balanced, so a draw is the pick.",
+    "tr": "Aralık sonu puan durumu: Hull City 9. sırada, 24 puan, gol 22-16; Leeds United 5. sırada, 27 puan, gol 22-12. Dengeli bir maç görünüyor; tahmin beraberlik."
+  },
+  {
+    "id": "espn_401879186",
+    "pick": "2",
+    "confidence": 45,
+    "en": "Late-December table: Tottenham Hotspur 12th, 20 points, goals 17-17; Brighton & Hove Albion 3rd, 30 points, goals 32-11. Brighton & Hove Albion look the stronger side, even away from home.",
+    "tr": "Aralık sonu puan durumu: Tottenham Hotspur 12. sırada, 20 puan, gol 17-17; Brighton & Hove Albion 3. sırada, 30 puan, gol 32-11. Brighton & Hove Albion deplasmanda da daha güçlü taraf görünüyor."
+  },
+  {
+    "id": "espn_401879192",
+    "pick": "2",
+    "confidence": 66,
+    "en": "Late-December table: Everton 14th, 18 points, goals 18-23; Manchester City 2nd, 31 points, goals 32-21. Manchester City look the stronger side, even away from home.",
+    "tr": "Aralık sonu puan durumu: Everton 14. sırada, 18 puan, gol 18-23; Manchester City 2. sırada, 31 puan, gol 32-21. Manchester City deplasmanda da daha güçlü taraf görünüyor."
+  },
+  {
+    "id": "espn_401878730",
+    "pick": "2",
+    "confidence": 58,
+    "en": "Late-December table: Coventry City 15th, 16 points, goals 17-34; Brentford 6th, 25 points, goals 29-17. Brentford look the stronger side, even away from home.",
+    "tr": "Aralık sonu puan durumu: Coventry City 15. sırada, 16 puan, gol 17-34; Brentford 6. sırada, 25 puan, gol 29-17. Brentford deplasmanda da daha güçlü taraf görünüyor."
+  },
+  {
+    "id": "espn_401879193",
+    "pick": "2",
+    "confidence": 52,
+    "en": "Late-December table: Crystal Palace 18th, 12 points, goals 22-38; AFC Bournemouth 11th, 23 points, goals 22-22. AFC Bournemouth look the stronger side, even away from home.",
+    "tr": "Aralık sonu puan durumu: Crystal Palace 18. sırada, 12 puan, gol 22-38; AFC Bournemouth 11. sırada, 23 puan, gol 22-22. AFC Bournemouth deplasmanda da daha güçlü taraf görünüyor."
+  },
+  {
+    "id": "espn_401879191",
+    "pick": "2",
+    "confidence": 68,
+    "en": "Late-December table: Fulham 17th, 13 points, goals 15-23; Arsenal 1st, 37 points, goals 28-14. Arsenal look the stronger side, even away from home.",
+    "tr": "Aralık sonu puan durumu: Fulham 17. sırada, 13 puan, gol 15-23; Arsenal 1. sırada, 37 puan, gol 28-14. Arsenal deplasmanda da daha güçlü taraf görünüyor."
+  },
+  {
+    "id": "espn_401879188",
+    "pick": "X",
+    "confidence": 38,
+    "en": "Late-December table: Manchester United 20th, 11 points, goals 21-35; Sunderland 16th, 14 points, goals 14-25. This looks evenly balanced, so a draw is the pick.",
+    "tr": "Aralık sonu puan durumu: Manchester United 20. sırada, 11 puan, gol 21-35; Sunderland 16. sırada, 14 puan, gol 14-25. Dengeli bir maç görünüyor; tahmin beraberlik."
+  },
+  {
+    "id": "espn_401879187",
+    "pick": "1",
+    "confidence": 48,
+    "en": "Late-December table: Newcastle United 8th, 25 points, goals 25-21; Nottingham Forest 13th, 18 points, goals 17-21. The table and home advantage favour Newcastle United.",
+    "tr": "Aralık sonu puan durumu: Newcastle United 8. sırada, 25 puan, gol 25-21; Nottingham Forest 13. sırada, 18 puan, gol 17-21. Puan durumu ve saha avantajı Newcastle United tarafını öne çıkarıyor."
+  },
+  {
+    "id": "espn_401879194",
+    "pick": "X",
+    "confidence": 36,
+    "en": "Late-December table: Aston Villa 7th, 25 points, goals 29-23; Liverpool 4th, 29 points, goals 23-16. This looks evenly balanced, so a draw is the pick.",
+    "tr": "Aralık sonu puan durumu: Aston Villa 7. sırada, 25 puan, gol 29-23; Liverpool 4. sırada, 29 puan, gol 23-16. Dengeli bir maç görünüyor; tahmin beraberlik."
+  },
+  {
+    "id": "espn_401879189",
+    "pick": "2",
+    "confidence": 57,
+    "en": "Late-December table: Ipswich Town 19th, 12 points, goals 18-35; Chelsea 10th, 23 points, goals 30-29. Chelsea look the stronger side, even away from home.",
+    "tr": "Aralık sonu puan durumu: Ipswich Town 19. sırada, 12 puan, gol 18-35; Chelsea 10. sırada, 23 puan, gol 30-29. Chelsea deplasmanda da daha güçlü taraf görünüyor."
+  },
+  {
+    "id": "espn_401879182",
+    "pick": "1",
+    "confidence": 50,
+    "en": "Late-December table: Leeds United 5th, 27 points, goals 22-12; Everton 14th, 18 points, goals 18-23. The table and home advantage favour Leeds United.",
+    "tr": "Aralık sonu puan durumu: Leeds United 5. sırada, 27 puan, gol 22-12; Everton 14. sırada, 18 puan, gol 18-23. Puan durumu ve saha avantajı Leeds United tarafını öne çıkarıyor."
+  },
+  {
+    "id": "espn_401875057",
+    "pick": "X",
+    "confidence": 34,
+    "en": "Late-December table: Cagliari 13th, 17 points, goals 11-22; Genoa 14th, 17 points, goals 15-27. This looks evenly balanced, so a draw is the pick.",
+    "tr": "Aralık sonu puan durumu: Cagliari 13. sırada, 17 puan, gol 11-22; Genoa 14. sırada, 17 puan, gol 15-27. Dengeli bir maç görünüyor; tahmin beraberlik."
+  },
+  {
+    "id": "espn_401878728",
+    "pick": "1",
+    "confidence": 68,
+    "en": "Late-December table: Brighton & Hove Albion 3rd, 30 points, goals 32-11; Manchester United 20th, 11 points, goals 21-35. The table and home advantage favour Brighton & Hove Albion.",
+    "tr": "Aralık sonu puan durumu: Brighton & Hove Albion 3. sırada, 30 puan, gol 32-11; Manchester United 20. sırada, 11 puan, gol 21-35. Puan durumu ve saha avantajı Brighton & Hove Albion tarafını öne çıkarıyor."
+  },
+  {
+    "id": "espn_401882750",
+    "pick": "2",
+    "confidence": 62,
+    "en": "Late-December table: Rayo Vallecano 11th, 21 points, goals 21-32; Atlético Madrid 3rd, 38 points, goals 39-22. Atlético Madrid look the stronger side, even away from home.",
+    "tr": "Aralık sonu puan durumu: Rayo Vallecano 11. sırada, 21 puan, gol 21-32; Atlético Madrid 3. sırada, 38 puan, gol 39-22. Atlético Madrid deplasmanda da daha güçlü taraf görünüyor."
+  },
+  {
+    "id": "espn_401875014",
+    "pick": "2",
+    "confidence": 64,
+    "en": "Late-December table: Fiorentina 17th, 12 points, goals 21-34; Lazio 1st, 42 points, goals 40-15. Lazio look the stronger side, even away from home.",
+    "tr": "Aralık sonu puan durumu: Fiorentina 17. sırada, 12 puan, gol 21-34; Lazio 1. sırada, 42 puan, gol 40-15. Lazio deplasmanda da daha güçlü taraf görünüyor."
+  },
+  {
+    "id": "espn_401875042",
+    "pick": "1",
+    "confidence": 52,
+    "en": "Late-December table: Torino 11th, 19 points, goals 22-25; Venezia 19th, 11 points, goals 11-28. The table and home advantage favour Torino.",
+    "tr": "Aralık sonu puan durumu: Torino 11. sırada, 19 puan, gol 22-25; Venezia 19. sırada, 11 puan, gol 11-28. Puan durumu ve saha avantajı Torino tarafını öne çıkarıyor."
+  },
+  {
+    "id": "espn_401879185",
+    "pick": "1",
+    "confidence": 80,
+    "en": "Late-December table: Arsenal 1st, 37 points, goals 28-14; Ipswich Town 19th, 12 points, goals 18-35. The table and home advantage favour Arsenal.",
+    "tr": "Aralık sonu puan durumu: Arsenal 1. sırada, 37 puan, gol 28-14; Ipswich Town 19. sırada, 12 puan, gol 18-35. Puan durumu ve saha avantajı Arsenal tarafını öne çıkarıyor."
+  },
+  {
+    "id": "espn_401879184",
+    "pick": "1",
+    "confidence": 60,
+    "en": "Late-December table: Brentford 6th, 25 points, goals 29-17; Crystal Palace 18th, 12 points, goals 22-38. The table and home advantage favour Brentford.",
+    "tr": "Aralık sonu puan durumu: Brentford 6. sırada, 25 puan, gol 29-17; Crystal Palace 18. sırada, 12 puan, gol 22-38. Puan durumu ve saha avantajı Brentford tarafını öne çıkarıyor."
+  },
+  {
+    "id": "espn_401879181",
+    "pick": "1",
+    "confidence": 72,
+    "en": "Late-December table: Liverpool 4th, 29 points, goals 23-16; Coventry City 15th, 16 points, goals 17-34. The table and home advantage favour Liverpool.",
+    "tr": "Aralık sonu puan durumu: Liverpool 4. sırada, 29 puan, gol 23-16; Coventry City 15. sırada, 16 puan, gol 17-34. Puan durumu ve saha avantajı Liverpool tarafını öne çıkarıyor."
+  },
+  {
+    "id": "espn_401879179",
+    "pick": "1",
+    "confidence": 46,
+    "en": "Late-December table: Nottingham Forest 13th, 18 points, goals 17-21; Fulham 17th, 13 points, goals 15-23. The table and home advantage favour Nottingham Forest.",
+    "tr": "Aralık sonu puan durumu: Nottingham Forest 13. sırada, 18 puan, gol 17-21; Fulham 17. sırada, 13 puan, gol 15-23. Puan durumu ve saha avantajı Nottingham Forest tarafını öne çıkarıyor."
+  },
+  {
+    "id": "espn_401879178",
+    "pick": "X",
+    "confidence": 36,
+    "en": "Late-December table: Sunderland 16th, 14 points, goals 14-25; Hull City 9th, 24 points, goals 22-16. This looks evenly balanced, so a draw is the pick.",
+    "tr": "Aralık sonu puan durumu: Sunderland 16. sırada, 14 puan, gol 14-25; Hull City 9. sırada, 24 puan, gol 22-16. Dengeli bir maç görünüyor; tahmin beraberlik."
+  },
+  {
+    "id": "espn_401882753",
+    "pick": "X",
+    "confidence": 38,
+    "en": "Late-December table: Levante 18th, 13 points, goals 22-31; Valencia 15th, 17 points, goals 15-25. This looks evenly balanced, so a draw is the pick.",
+    "tr": "Aralık sonu puan durumu: Levante 18. sırada, 13 puan, gol 22-31; Valencia 15. sırada, 17 puan, gol 15-25. Dengeli bir maç görünüyor; tahmin beraberlik."
+  },
+  {
+    "id": "espn_401875076",
+    "pick": "1",
+    "confidence": 66,
+    "en": "Late-December table: AS Roma 4th, 33 points, goals 41-17; Frosinone 7th, 27 points, goals 37-32. The table and home advantage favour AS Roma.",
+    "tr": "Aralık sonu puan durumu: AS Roma 4. sırada, 33 puan, gol 41-17; Frosinone 7. sırada, 27 puan, gol 37-32. Puan durumu ve saha avantajı AS Roma tarafını öne çıkarıyor."
+  },
+  {
+    "id": "espn_401878729",
+    "pick": "2",
+    "confidence": 40,
+    "en": "Late-December table: AFC Bournemouth 11th, 23 points, goals 22-22; Aston Villa 7th, 25 points, goals 29-23. Aston Villa look the stronger side, even away from home.",
+    "tr": "Aralık sonu puan durumu: AFC Bournemouth 11. sırada, 23 puan, gol 22-22; Aston Villa 7. sırada, 25 puan, gol 29-23. Aston Villa deplasmanda da daha güçlü taraf görünüyor."
+  },
+  {
+    "id": "espn_401882748",
+    "pick": "1",
+    "confidence": 50,
+    "en": "Late-December table: Real Sociedad 8th, 25 points, goals 28-37; Osasuna 14th, 19 points, goals 17-32. The table and home advantage favour Real Sociedad.",
+    "tr": "Aralık sonu puan durumu: Real Sociedad 8. sırada, 25 puan, gol 28-37; Osasuna 14. sırada, 19 puan, gol 17-32. Puan durumu ve saha avantajı Real Sociedad tarafını öne çıkarıyor."
+  },
+  {
+    "id": "espn_401874986",
+    "pick": "2",
+    "confidence": 62,
+    "en": "Late-December table: Monza 12th, 19 points, goals 26-31; AC Milan 3rd, 35 points, goals 32-16. AC Milan look the stronger side, even away from home.",
+    "tr": "Aralık sonu puan durumu: Monza 12. sırada, 19 puan, gol 26-31; AC Milan 3. sırada, 35 puan, gol 32-16. AC Milan deplasmanda da daha güçlü taraf görünüyor."
+  },
+  {
+    "id": "espn_401882754",
+    "pick": "2",
+    "confidence": 74,
+    "en": "Late-December table: Espanyol 10th, 21 points, goals 19-17; Barcelona 1st, 51 points, goals 71-18. Barcelona look the stronger side, even away from home.",
+    "tr": "Aralık sonu puan durumu: Espanyol 10. sırada, 21 puan, gol 19-17; Barcelona 1. sırada, 51 puan, gol 71-18. Barcelona deplasmanda da daha güçlü taraf görünüyor."
+  },
+  {
+    "id": "espn_401874793",
+    "pick": "1",
+    "confidence": 76,
+    "en": "Late-December table: Internazionale 2nd, 37 points, goals 48-25; Sassuolo 15th, 15 points, goals 22-34. The table and home advantage favour Internazionale.",
+    "tr": "Aralık sonu puan durumu: Internazionale 2. sırada, 37 puan, gol 48-25; Sassuolo 15. sırada, 15 puan, gol 22-34. Puan durumu ve saha avantajı Internazionale tarafını öne çıkarıyor."
+  },
+  {
+    "id": "espn_401882747",
+    "pick": "X",
+    "confidence": 36,
+    "en": "Late-December table: Villarreal 7th, 27 points, goals 29-21; Sevilla 5th, 29 points, goals 32-23. This looks evenly balanced, so a draw is the pick.",
+    "tr": "Aralık sonu puan durumu: Villarreal 7. sırada, 27 puan, gol 29-21; Sevilla 5. sırada, 29 puan, gol 32-23. Dengeli bir maç görünüyor; tahmin beraberlik."
+  },
+  {
+    "id": "espn_401879183",
+    "pick": "X",
+    "confidence": 38,
+    "en": "Late-December table: Chelsea 10th, 23 points, goals 30-29; Newcastle United 8th, 25 points, goals 25-21. This looks evenly balanced, so a draw is the pick.",
+    "tr": "Aralık sonu puan durumu: Chelsea 10. sırada, 23 puan, gol 30-29; Newcastle United 8. sırada, 25 puan, gol 25-21. Dengeli bir maç görünüyor; tahmin beraberlik."
+  },
+  {
+    "id": "espn_401874830",
+    "pick": "1",
+    "confidence": 72,
+    "en": "Late-December table: Como 5th, 33 points, goals 26-14; Lecce 16th, 13 points, goals 15-33. The table and home advantage favour Como.",
+    "tr": "Aralık sonu puan durumu: Como 5. sırada, 33 puan, gol 26-14; Lecce 16. sırada, 13 puan, gol 15-33. Puan durumu ve saha avantajı Como tarafını öne çıkarıyor."
+  },
+  {
+    "id": "espn_401874770",
+    "pick": "2",
+    "confidence": 40,
+    "en": "Late-December table: Udinese 18th, 12 points, goals 18-33; Atalanta 9th, 23 points, goals 30-29. Atalanta look the stronger side, even away from home.",
+    "tr": "Aralık sonu puan durumu: Udinese 18. sırada, 12 puan, gol 18-33; Atalanta 9. sırada, 23 puan, gol 30-29. Atalanta deplasmanda da daha güçlü taraf görünüyor."
+  },
+  {
+    "id": "espn_401882749",
+    "pick": "1",
+    "confidence": 84,
+    "en": "Late-December table: Real Madrid 2nd, 43 points, goals 47-14; Getafe 16th, 16 points, goals 9-26. The table and home advantage favour Real Madrid.",
+    "tr": "Aralık sonu puan durumu: Real Madrid 2. sırada, 43 puan, gol 47-14; Getafe 16. sırada, 16 puan, gol 9-26. Puan durumu ve saha avantajı Real Madrid tarafını öne çıkarıyor."
+  },
+  {
+    "id": "espn_401879180",
+    "pick": "1",
+    "confidence": 62,
+    "en": "Late-December table: Manchester City 2nd, 31 points, goals 32-21; Tottenham Hotspur 12th, 20 points, goals 17-17. The table and home advantage favour Manchester City.",
+    "tr": "Aralık sonu puan durumu: Manchester City 2. sırada, 31 puan, gol 32-21; Tottenham Hotspur 12. sırada, 20 puan, gol 17-17. Puan durumu ve saha avantajı Manchester City tarafını öne çıkarıyor."
+  },
+  {
+    "id": "espn_401875020",
+    "pick": "2",
+    "confidence": 60,
+    "en": "Late-December table: Parma 20th, 11 points, goals 12-30; Napoli 10th, 21 points, goals 22-18. Napoli look the stronger side, even away from home.",
+    "tr": "Aralık sonu puan durumu: Parma 20. sırada, 11 puan, gol 12-30; Napoli 10. sırada, 21 puan, gol 22-18. Napoli deplasmanda da daha güçlü taraf görünüyor."
+  },
+  {
+    "id": "espn_401882752",
+    "pick": "X",
+    "confidence": 40,
+    "en": "Late-December table: Málaga 20th, 5 points, goals 15-43; Elche 19th, 12 points, goals 17-28. This looks evenly balanced, so a draw is the pick.",
+    "tr": "Aralık sonu puan durumu: Málaga 20. sırada, 5 puan, gol 15-43; Elche 19. sırada, 12 puan, gol 17-28. Dengeli bir maç görünüyor; tahmin beraberlik."
+  },
+  {
+    "id": "espn_401882751",
+    "pick": "2",
+    "confidence": 58,
+    "en": "Late-December table: Racing Santander 12th, 21 points, goals 25-40; Athletic Club 6th, 27 points, goals 28-18. Athletic Club look the stronger side, even away from home.",
+    "tr": "Aralık sonu puan durumu: Racing Santander 12. sırada, 21 puan, gol 25-40; Athletic Club 6. sırada, 27 puan, gol 28-18. Athletic Club deplasmanda da daha güçlü taraf görünüyor."
+  },
+  {
+    "id": "espn_401875000",
+    "pick": "2",
+    "confidence": 40,
+    "en": "Late-December table: Bologna 8th, 25 points, goals 22-18; Juventus 6th, 27 points, goals 27-17. Juventus look the stronger side, even away from home.",
+    "tr": "Aralık sonu puan durumu: Bologna 8. sırada, 25 puan, gol 22-18; Juventus 6. sırada, 27 puan, gol 27-17. Juventus deplasmanda da daha güçlü taraf görünüyor."
+  },
+  {
+    "id": "espn_401882755",
+    "pick": "X",
+    "confidence": 38,
+    "en": "Late-December table: Celta Vigo 17th, 14 points, goals 14-21; Deportivo 13th, 19 points, goals 20-27. This looks evenly balanced, so a draw is the pick.",
+    "tr": "Aralık sonu puan durumu: Celta Vigo 17. sırada, 14 puan, gol 14-21; Deportivo 13. sırada, 19 puan, gol 20-27. Dengeli bir maç görünüyor; tahmin beraberlik."
+  },
+  {
+    "id": "espn_401882756",
+    "pick": "1",
+    "confidence": 58,
+    "en": "Late-December table: Real Betis 4th, 31 points, goals 29-25; Alavés 9th, 24 points, goals 27-24. The table and home advantage favour Real Betis.",
+    "tr": "Aralık sonu puan durumu: Real Betis 4. sırada, 31 puan, gol 29-25; Alavés 9. sırada, 24 puan, gol 27-24. Puan durumu ve saha avantajı Real Betis tarafını öne çıkarıyor."
+  },
+  {
+    "id": "espn_401875126",
+    "pick": "X",
+    "confidence": 36,
+    "en": "Late-December table: Genoa 14th, 17 points, goals 15-27; Monza 12th, 19 points, goals 26-31. This looks evenly balanced, so a draw is the pick.",
+    "tr": "Aralık sonu puan durumu: Genoa 14. sırada, 17 puan, gol 15-27; Monza 12. sırada, 19 puan, gol 26-31. Dengeli bir maç görünüyor; tahmin beraberlik."
+  },
+  {
+    "id": "espn_401875099",
+    "pick": "2",
+    "confidence": 68,
+    "en": "Late-December table: Venezia 19th, 11 points, goals 11-28; AS Roma 4th, 33 points, goals 41-17. AS Roma look the stronger side, even away from home.",
+    "tr": "Aralık sonu puan durumu: Venezia 19. sırada, 11 puan, gol 11-28; AS Roma 4. sırada, 33 puan, gol 41-17. AS Roma deplasmanda da daha güçlü taraf görünüyor."
+  },
+  {
+    "id": "espn_401879177",
+    "pick": "1",
+    "confidence": 64,
+    "en": "Late-December table: Arsenal 1st, 37 points, goals 28-14; Brentford 6th, 25 points, goals 29-17. The table and home advantage favour Arsenal.",
+    "tr": "Aralık sonu puan durumu: Arsenal 1. sırada, 37 puan, gol 28-14; Brentford 6. sırada, 25 puan, gol 29-17. Puan durumu ve saha avantajı Arsenal tarafını öne çıkarıyor."
+  },
+  {
+    "id": "espn_401879176",
+    "pick": "1",
+    "confidence": 56,
+    "en": "Late-December table: Brighton & Hove Albion 3rd, 30 points, goals 32-11; AFC Bournemouth 11th, 23 points, goals 22-22. The table and home advantage favour Brighton & Hove Albion.",
+    "tr": "Aralık sonu puan durumu: Brighton & Hove Albion 3. sırada, 30 puan, gol 32-11; AFC Bournemouth 11. sırada, 23 puan, gol 22-22. Puan durumu ve saha avantajı Brighton & Hove Albion tarafını öne çıkarıyor."
+  },
+  {
+    "id": "espn_401879174",
+    "pick": "2",
+    "confidence": 52,
+    "en": "Late-December table: Everton 14th, 18 points, goals 18-23; Aston Villa 7th, 25 points, goals 29-23. Aston Villa look the stronger side, even away from home.",
+    "tr": "Aralık sonu puan durumu: Everton 14. sırada, 18 puan, gol 18-23; Aston Villa 7. sırada, 25 puan, gol 29-23. Aston Villa deplasmanda da daha güçlü taraf görünüyor."
+  },
+  {
+    "id": "espn_401879169",
+    "pick": "2",
+    "confidence": 44,
+    "en": "Late-December table: Nottingham Forest 13th, 18 points, goals 17-21; Hull City 9th, 24 points, goals 22-16. Hull City look the stronger side, even away from home.",
+    "tr": "Aralık sonu puan durumu: Nottingham Forest 13. sırada, 18 puan, gol 17-21; Hull City 9. sırada, 24 puan, gol 22-16. Hull City deplasmanda da daha güçlü taraf görünüyor."
+  },
+  {
+    "id": "espn_401875034",
+    "pick": "1",
+    "confidence": 70,
+    "en": "Late-December table: AC Milan 3rd, 35 points, goals 32-16; Fiorentina 17th, 12 points, goals 21-34. The table and home advantage favour AC Milan.",
+    "tr": "Aralık sonu puan durumu: AC Milan 3. sırada, 35 puan, gol 32-16; Fiorentina 17. sırada, 12 puan, gol 21-34. Puan durumu ve saha avantajı AC Milan tarafını öne çıkarıyor."
+  },
+  {
+    "id": "espn_401878727",
+    "pick": "2",
+    "confidence": 64,
+    "en": "Late-December table: Sunderland 16th, 14 points, goals 14-25; Liverpool 4th, 29 points, goals 23-16. Liverpool look the stronger side, even away from home.",
+    "tr": "Aralık sonu puan durumu: Sunderland 16. sırada, 14 puan, gol 14-25; Liverpool 4. sırada, 29 puan, gol 23-16. Liverpool deplasmanda da daha güçlü taraf görünüyor."
+  },
+  {
+    "id": "espn_401875070",
+    "pick": "1",
+    "confidence": 60,
+    "en": "Late-December table: Juventus 6th, 27 points, goals 27-17; Torino 11th, 19 points, goals 22-25. The table and home advantage favour Juventus.",
+    "tr": "Aralık sonu puan durumu: Juventus 6. sırada, 27 puan, gol 27-17; Torino 11. sırada, 19 puan, gol 22-25. Puan durumu ve saha avantajı Juventus tarafını öne çıkarıyor."
+  },
+  {
+    "id": "espn_401875087",
+    "pick": "1",
+    "confidence": 48,
+    "en": "Late-December table: Frosinone 7th, 27 points, goals 37-32; Bologna 8th, 25 points, goals 22-18. The table and home advantage favour Frosinone.",
+    "tr": "Aralık sonu puan durumu: Frosinone 7. sırada, 27 puan, gol 37-32; Bologna 8. sırada, 25 puan, gol 22-18. Puan durumu ve saha avantajı Frosinone tarafını öne çıkarıyor."
+  },
+  {
+    "id": "espn_401875033",
+    "pick": "X",
+    "confidence": 38,
+    "en": "Late-December table: Lecce 16th, 13 points, goals 15-33; Parma 20th, 11 points, goals 12-30. This looks evenly balanced, so a draw is the pick.",
+    "tr": "Aralık sonu puan durumu: Lecce 16. sırada, 13 puan, gol 15-33; Parma 20. sırada, 11 puan, gol 12-30. Dengeli bir maç görünüyor; tahmin beraberlik."
+  },
+  {
+    "id": "espn_401874843",
+    "pick": "2",
+    "confidence": 40,
+    "en": "Late-December table: Atalanta 9th, 23 points, goals 30-29; Como 5th, 33 points, goals 26-14. Como look the stronger side, even away from home.",
+    "tr": "Aralık sonu puan durumu: Atalanta 9. sırada, 23 puan, gol 30-29; Como 5. sırada, 33 puan, gol 26-14. Como deplasmanda da daha güçlü taraf görünüyor."
+  },
+  {
+    "id": "espn_401879175",
+    "pick": "2",
+    "confidence": 55,
+    "en": "Late-December table: Crystal Palace 18th, 12 points, goals 22-38; Chelsea 10th, 23 points, goals 30-29. Chelsea look the stronger side, even away from home.",
+    "tr": "Aralık sonu puan durumu: Crystal Palace 18. sırada, 12 puan, gol 22-38; Chelsea 10. sırada, 23 puan, gol 30-29. Chelsea deplasmanda da daha güçlü taraf görünüyor."
+  },
+  {
+    "id": "espn_401879173",
+    "pick": "2",
+    "confidence": 45,
+    "en": "Late-December table: Fulham 17th, 13 points, goals 15-23; Tottenham Hotspur 12th, 20 points, goals 17-17. Tottenham Hotspur look the stronger side, even away from home.",
+    "tr": "Aralık sonu puan durumu: Fulham 17. sırada, 13 puan, gol 15-23; Tottenham Hotspur 12. sırada, 20 puan, gol 17-17. Tottenham Hotspur deplasmanda da daha güçlü taraf görünüyor."
+  },
+  {
+    "id": "espn_401879172",
+    "pick": "X",
+    "confidence": 38,
+    "en": "Late-December table: Ipswich Town 19th, 12 points, goals 18-35; Coventry City 15th, 16 points, goals 17-34. This looks evenly balanced, so a draw is the pick.",
+    "tr": "Aralık sonu puan durumu: Ipswich Town 19. sırada, 12 puan, gol 18-35; Coventry City 15. sırada, 16 puan, gol 17-34. Dengeli bir maç görünüyor; tahmin beraberlik."
+  },
+  {
+    "id": "espn_401874778",
+    "pick": "2",
+    "confidence": 40,
+    "en": "Late-December table: Lazio 1st, 42 points, goals 40-15; Internazionale 2nd, 37 points, goals 48-25. Internazionale look the stronger side, even away from home.",
+    "tr": "Aralık sonu puan durumu: Lazio 1. sırada, 42 puan, gol 40-15; Internazionale 2. sırada, 37 puan, gol 48-25. Internazionale deplasmanda da daha güçlü taraf görünüyor."
+  },
+  {
+    "id": "espn_401879171",
+    "pick": "X",
+    "confidence": 34,
+    "en": "Late-December table: Leeds United 5th, 27 points, goals 22-12; Manchester City 2nd, 31 points, goals 32-21. This looks evenly balanced, so a draw is the pick.",
+    "tr": "Aralık sonu puan durumu: Leeds United 5. sırada, 27 puan, gol 22-12; Manchester City 2. sırada, 31 puan, gol 32-21. Dengeli bir maç görünüyor; tahmin beraberlik."
+  },
+  {
+    "id": "espn_401874999",
+    "pick": "2",
+    "confidence": 40,
+    "en": "Late-December table: Sassuolo 15th, 15 points, goals 22-34; Udinese 18th, 12 points, goals 18-33. Udinese look the stronger side, even away from home.",
+    "tr": "Aralık sonu puan durumu: Sassuolo 15. sırada, 15 puan, gol 22-34; Udinese 18. sırada, 12 puan, gol 18-33. Udinese deplasmanda da daha güçlü taraf görünüyor."
+  },
+  {
+    "id": "espn_401874787",
+    "pick": "1",
+    "confidence": 64,
+    "en": "Late-December table: Napoli 10th, 21 points, goals 22-18; Cagliari 13th, 17 points, goals 11-22. The table and home advantage favour Napoli.",
+    "tr": "Aralık sonu puan durumu: Napoli 10. sırada, 21 puan, gol 22-18; Cagliari 13. sırada, 17 puan, gol 11-22. Puan durumu ve saha avantajı Napoli tarafını öne çıkarıyor."
+  },
+  {
+    "id": "espn_401879170",
+    "pick": "2",
+    "confidence": 52,
+    "en": "Late-December table: Manchester United 20th, 11 points, goals 21-35; Newcastle United 8th, 25 points, goals 25-21. Newcastle United look the stronger side, even away from home.",
+    "tr": "Aralık sonu puan durumu: Manchester United 20. sırada, 11 puan, gol 21-35; Newcastle United 8. sırada, 25 puan, gol 25-21. Newcastle United deplasmanda da daha güçlü taraf görünüyor."
+  },
+  {
+    "id": "espn_401884691",
+    "pick": "1",
+    "confidence": 68,
+    "en": "Late-December table: Borussia Dortmund 3rd, 30 points, goals 23-13; Mainz 12th, 17 points, goals 27-30. The table and home advantage favour Borussia Dortmund.",
+    "tr": "Aralık sonu puan durumu: Borussia Dortmund 3. sırada, 30 puan, gol 23-13; Mainz 12. sırada, 17 puan, gol 27-30. Puan durumu ve saha avantajı Borussia Dortmund tarafını öne çıkarıyor."
+  },
+  {
+    "id": "espn_401882742",
+    "pick": "1",
+    "confidence": 42,
+    "en": "Late-December table: Elche 19th, 12 points, goals 17-28; Getafe 16th, 16 points, goals 9-26. Home advantage gives Elche a slight edge in this one.",
+    "tr": "Aralık sonu puan durumu: Elche 19. sırada, 12 puan, gol 17-28; Getafe 16. sırada, 16 puan, gol 9-26. Saha avantajı Elche tarafına küçük bir üstünlük veriyor."
+  },
+  {
+    "id": "espn_401882744",
+    "pick": "1",
+    "confidence": 80,
+    "en": "Late-December table: Atlético Madrid 3rd, 38 points, goals 39-22; Racing Santander 12th, 21 points, goals 25-40. The table and home advantage favour Atlético Madrid.",
+    "tr": "Aralık sonu puan durumu: Atlético Madrid 3. sırada, 38 puan, gol 39-22; Racing Santander 12. sırada, 21 puan, gol 25-40. Puan durumu ve saha avantajı Atlético Madrid tarafını öne çıkarıyor."
+  },
+  {
+    "id": "espn_401874794",
+    "pick": "X",
+    "confidence": 38,
+    "en": "Late-December table: Monza 12th, 19 points, goals 26-31; Frosinone 7th, 27 points, goals 37-32. This looks evenly balanced, so a draw is the pick.",
+    "tr": "Aralık sonu puan durumu: Monza 12. sırada, 19 puan, gol 26-31; Frosinone 7. sırada, 27 puan, gol 37-32. Dengeli bir maç görünüyor; tahmin beraberlik."
+  },
+  {
+    "id": "espn_401884688",
+    "pick": "1",
+    "confidence": 60,
+    "en": "Late-December table: Eintracht Frankfurt 8th, 20 points, goals 23-29; Schalke 04 16th, 13 points, goals 11-22. The table and home advantage favour Eintracht Frankfurt.",
+    "tr": "Aralık sonu puan durumu: Eintracht Frankfurt 8. sırada, 20 puan, gol 23-29; Schalke 04 16. sırada, 13 puan, gol 11-22. Puan durumu ve saha avantajı Eintracht Frankfurt tarafını öne çıkarıyor."
+  },
+  {
+    "id": "espn_401884685",
+    "pick": "2",
+    "confidence": 58,
+    "en": "Late-December table: FC Cologne 11th, 17 points, goals 22-20; SC Freiburg 2nd, 30 points, goals 30-15. SC Freiburg look the stronger side, even away from home.",
+    "tr": "Aralık sonu puan durumu: FC Cologne 11. sırada, 17 puan, gol 22-20; SC Freiburg 2. sırada, 30 puan, gol 30-15. SC Freiburg deplasmanda da daha güçlü taraf görünüyor."
+  },
+  {
+    "id": "espn_401884683",
+    "pick": "2",
+    "confidence": 66,
+    "en": "Late-December table: SC Paderborn 07 15th, 13 points, goals 19-24; RB Leipzig 5th, 25 points, goals 38-23. RB Leipzig look the stronger side, even away from home.",
+    "tr": "Aralık sonu puan durumu: SC Paderborn 07 15. sırada, 13 puan, gol 19-24; RB Leipzig 5. sırada, 25 puan, gol 38-23. RB Leipzig deplasmanda da daha güçlü taraf görünüyor."
+  },
+  {
+    "id": "espn_401884689",
+    "pick": "X",
+    "confidence": 38,
+    "en": "Late-December table: TSG Hoffenheim 9th, 19 points, goals 25-25; SV Elversberg 7th, 20 points, goals 27-28. This looks evenly balanced, so a draw is the pick.",
+    "tr": "Aralık sonu puan durumu: TSG Hoffenheim 9. sırada, 19 puan, gol 25-25; SV Elversberg 7. sırada, 20 puan, gol 27-28. Dengeli bir maç görünüyor; tahmin beraberlik."
+  },
+  {
+    "id": "espn_401884690",
+    "pick": "X",
+    "confidence": 40,
+    "en": "Late-December table: VfB Stuttgart 13th, 17 points, goals 22-25; FC Augsburg 6th, 21 points, goals 34-27. This looks evenly balanced, so a draw is the pick.",
+    "tr": "Aralık sonu puan durumu: VfB Stuttgart 13. sırada, 17 puan, gol 22-25; FC Augsburg 6. sırada, 21 puan, gol 34-27. Dengeli bir maç görünüyor; tahmin beraberlik."
+  },
+  {
+    "id": "espn_401882743",
+    "pick": "1",
+    "confidence": 40,
+    "en": "Late-December table: Deportivo 13th, 19 points, goals 20-27; Rayo Vallecano 11th, 21 points, goals 21-32. Home advantage gives Deportivo a slight edge in this one.",
+    "tr": "Aralık sonu puan durumu: Deportivo 13. sırada, 19 puan, gol 20-27; Rayo Vallecano 11. sırada, 21 puan, gol 21-32. Saha avantajı Deportivo tarafına küçük bir üstünlük veriyor."
+  },
+  {
+    "id": "espn_401875089",
+    "pick": "X",
+    "confidence": 38,
+    "en": "Late-December table: AS Roma 4th, 33 points, goals 41-17; AC Milan 3rd, 35 points, goals 32-16. This looks evenly balanced, so a draw is the pick.",
+    "tr": "Aralık sonu puan durumu: AS Roma 4. sırada, 33 puan, gol 41-17; AC Milan 3. sırada, 35 puan, gol 32-16. Dengeli bir maç görünüyor; tahmin beraberlik."
+  },
+  {
+    "id": "espn_401884687",
+    "pick": "2",
+    "confidence": 80,
+    "en": "Late-December table: Borussia Mönchengladbach 18th, 6 points, goals 19-36; Bayern Munich 4th, 29 points, goals 34-13. Bayern Munich look the stronger side, even away from home.",
+    "tr": "Aralık sonu puan durumu: Borussia Mönchengladbach 18. sırada, 6 puan, gol 19-36; Bayern Munich 4. sırada, 29 puan, gol 34-13. Bayern Munich deplasmanda da daha güçlü taraf görünüyor."
+  },
+  {
+    "id": "espn_401874997",
+    "pick": "1",
+    "confidence": 50,
+    "en": "Late-December table: Bologna 8th, 25 points, goals 22-18; Genoa 14th, 17 points, goals 15-27. The table and home advantage favour Bologna.",
+    "tr": "Aralık sonu puan durumu: Bologna 8. sırada, 25 puan, gol 22-18; Genoa 14. sırada, 17 puan, gol 15-27. Puan durumu ve saha avantajı Bologna tarafını öne çıkarıyor."
+  },
+  {
+    "id": "espn_401882739",
+    "pick": "1",
+    "confidence": 85,
+    "en": "Late-December table: Real Madrid 2nd, 43 points, goals 47-14; Levante 18th, 13 points, goals 22-31. The table and home advantage favour Real Madrid.",
+    "tr": "Aralık sonu puan durumu: Real Madrid 2. sırada, 43 puan, gol 47-14; Levante 18. sırada, 13 puan, gol 22-31. Puan durumu ve saha avantajı Real Madrid tarafını öne çıkarıyor."
+  },
+  {
+    "id": "espn_401874805",
+    "pick": "X",
+    "confidence": 36,
+    "en": "Late-December table: Como 5th, 33 points, goals 26-14; Lazio 1st, 42 points, goals 40-15. This looks evenly balanced, so a draw is the pick.",
+    "tr": "Aralık sonu puan durumu: Como 5. sırada, 33 puan, gol 26-14; Lazio 1. sırada, 42 puan, gol 40-15. Dengeli bir maç görünüyor; tahmin beraberlik."
+  },
+  {
+    "id": "espn_401882746",
+    "pick": "1",
+    "confidence": 40,
+    "en": "Late-December table: Alavés 9th, 24 points, goals 27-24; Real Sociedad 8th, 25 points, goals 28-37. Home advantage gives Alavés a slight edge in this one.",
+    "tr": "Aralık sonu puan durumu: Alavés 9. sırada, 24 puan, gol 27-24; Real Sociedad 8. sırada, 25 puan, gol 28-37. Saha avantajı Alavés tarafına küçük bir üstünlük veriyor."
+  },
+  {
+    "id": "espn_401875046",
+    "pick": "X",
+    "confidence": 36,
+    "en": "Late-December table: Fiorentina 17th, 12 points, goals 21-34; Lecce 16th, 13 points, goals 15-33. This looks evenly balanced, so a draw is the pick.",
+    "tr": "Aralık sonu puan durumu: Fiorentina 17. sırada, 12 puan, gol 21-34; Lecce 16. sırada, 13 puan, gol 15-33. Dengeli bir maç görünüyor; tahmin beraberlik."
+  },
+  {
+    "id": "espn_401875079",
+    "pick": "X",
+    "confidence": 36,
+    "en": "Late-December table: Parma 20th, 11 points, goals 12-30; Venezia 19th, 11 points, goals 11-28. This looks evenly balanced, so a draw is the pick.",
+    "tr": "Aralık sonu puan durumu: Parma 20. sırada, 11 puan, gol 12-30; Venezia 19. sırada, 11 puan, gol 11-28. Dengeli bir maç görünüyor; tahmin beraberlik."
+  },
+  {
+    "id": "espn_401884684",
+    "pick": "1",
+    "confidence": 58,
+    "en": "Late-December table: Werder Bremen 9th, 19 points, goals 25-25; 1. FC Union Berlin 17th, 7 points, goals 12-37. The table and home advantage favour Werder Bremen.",
+    "tr": "Aralık sonu puan durumu: Werder Bremen 9. sırada, 19 puan, gol 25-25; 1. FC Union Berlin 17. sırada, 7 puan, gol 12-37. Puan durumu ve saha avantajı Werder Bremen tarafını öne çıkarıyor."
+  },
+  {
+    "id": "espn_401882741",
+    "pick": "X",
+    "confidence": 36,
+    "en": "Late-December table: Espanyol 10th, 21 points, goals 19-17; Real Betis 4th, 31 points, goals 29-25. This looks evenly balanced, so a draw is the pick.",
+    "tr": "Aralık sonu puan durumu: Espanyol 10. sırada, 21 puan, gol 19-17; Real Betis 4. sırada, 31 puan, gol 29-25. Dengeli bir maç görünüyor; tahmin beraberlik."
+  },
+  {
+    "id": "espn_401882737",
+    "pick": "1",
+    "confidence": 40,
+    "en": "Late-December table: Valencia 15th, 17 points, goals 15-25; Málaga 20th, 5 points, goals 15-43. The table and home advantage favour Valencia.",
+    "tr": "Aralık sonu puan durumu: Valencia 15. sırada, 17 puan, gol 15-25; Málaga 20. sırada, 5 puan, gol 15-43. Puan durumu ve saha avantajı Valencia tarafını öne çıkarıyor."
+  },
+  {
+    "id": "espn_401884686",
+    "pick": "2",
+    "confidence": 70,
+    "en": "Late-December table: Hamburg SV 14th, 17 points, goals 14-29; Bayer Leverkusen 1st, 31 points, goals 36-20. Bayer Leverkusen look the stronger side, even away from home.",
+    "tr": "Aralık sonu puan durumu: Hamburg SV 14. sırada, 17 puan, gol 14-29; Bayer Leverkusen 1. sırada, 31 puan, gol 36-20. Bayer Leverkusen deplasmanda da daha güçlü taraf görünüyor."
+  },
+  {
+    "id": "espn_401875015",
+    "pick": "2",
+    "confidence": 56,
+    "en": "Late-December table: Torino 11th, 19 points, goals 22-25; Atalanta 9th, 23 points, goals 30-29. Atalanta look the stronger side, even away from home.",
+    "tr": "Aralık sonu puan durumu: Torino 11. sırada, 19 puan, gol 22-25; Atalanta 9. sırada, 23 puan, gol 30-29. Atalanta deplasmanda da daha güçlü taraf görünüyor."
+  },
+  {
+    "id": "espn_401882745",
+    "pick": "X",
+    "confidence": 38,
+    "en": "Late-December table: Athletic Club 6th, 27 points, goals 28-18; Villarreal 7th, 27 points, goals 29-21. This looks evenly balanced, so a draw is the pick.",
+    "tr": "Aralık sonu puan durumu: Athletic Club 6. sırada, 27 puan, gol 28-18; Villarreal 7. sırada, 27 puan, gol 29-21. Dengeli bir maç görünüyor; tahmin beraberlik."
+  },
+  {
+    "id": "espn_401875035",
+    "pick": "1",
+    "confidence": 52,
+    "en": "Late-December table: Internazionale 2nd, 37 points, goals 48-25; Juventus 6th, 27 points, goals 27-17. The table and home advantage favour Internazionale.",
+    "tr": "Aralık sonu puan durumu: Internazionale 2. sırada, 37 puan, gol 48-25; Juventus 6. sırada, 27 puan, gol 27-17. Puan durumu ve saha avantajı Internazionale tarafını öne çıkarıyor."
+  },
+  {
+    "id": "espn_401882740",
+    "pick": "2",
+    "confidence": 78,
+    "en": "Late-December table: Osasuna 14th, 19 points, goals 17-32; Barcelona 1st, 51 points, goals 71-18. Barcelona look the stronger side, even away from home.",
+    "tr": "Aralık sonu puan durumu: Osasuna 14. sırada, 19 puan, gol 17-32; Barcelona 1. sırada, 51 puan, gol 71-18. Barcelona deplasmanda da daha güçlü taraf görünüyor."
   }
 ]
