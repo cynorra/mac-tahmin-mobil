@@ -1,5 +1,6 @@
 package com.matchpick.app.ui.navigation
 
+import com.matchpick.app.core.FeatureFlags
 import android.app.Activity
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -130,10 +131,10 @@ fun MainNavigationHost(
         )
     }
 
-    val items = listOf(
+    val items = listOfNotNull(
         Screen.Predict,
         Screen.Feed,
-        Screen.Official,
+        Screen.Official.takeIf { FeatureFlags.AI_INSIGHTS_ENABLED },
         Screen.Leaderboard,
         Screen.Profile
     )

@@ -111,8 +111,8 @@
     <string name="streak_boost_badge">%1$d STREAK • +10 XP BOOST</string>
     <string name="btn_keep_dominating">KEEP DOMINATING</string>
     <string name="celebration_default_title">UNSTOPPABLE STREAK!</string>
-    <string name="celebration_default_desc">You reached a %1$d prediction winning streak! Climbing the neural ranks rapidly.</string>
-    <string name="syncing_telemetry_progress">SYNCING NEURAL TELEMETRY • %1$d%%</string>
+    <string name="celebration_default_desc">You reached a %1$d prediction winning streak!</string>
+    <string name="syncing_telemetry_progress">LOADING • %1$d%%</string>
     <string name="auth_slogan">Predict. Compete. Dominate.</string>
     <string name="btn_continue_google">Continue with Google</string>
 
@@ -126,7 +126,7 @@
 
     <!-- 2026+ Spatial Arena & Neural Telemetry -->
     <string name="hero_match_of_the_day">MATCH OF THE DAY • 2X STREAK BOOST</string>
-    <string name="neural_radar_badge">NEURAL RADAR 2026</string>
+    <string name="neural_radar_badge">MATCH DAY</string>
     <string name="tactical_sheet_title">Neural Match Telemetry</string>
     <string name="metric_xg_advantage">xG Advantage</string>
     <string name="metric_press_intensity">Press Intensity</string>

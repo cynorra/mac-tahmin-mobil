@@ -1,5 +1,6 @@
 package com.matchpick.app.ui.screens.predict
 
+import com.matchpick.app.core.FeatureFlags
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.BorderStroke
@@ -271,7 +272,9 @@ fun PredictScreen(
                                 fixture = fixture,
                                 onPickSelected = { pick -> onPredictSelected(fixture.id, pick) },
                                 onShare = { onShareClicked(fixture) },
-                                onCardClicked = { telemetrySheetFixture = fixture }
+                                onCardClicked = if (FeatureFlags.AI_INSIGHTS_ENABLED) {
+                                    { telemetrySheetFixture = fixture }
+                                } else null
                             )
                         }
 
@@ -438,112 +441,122 @@ fun SpotlightDerbyHeroCard(
                     alignment = Alignment.CenterHorizontally
                 )
 
-                // Central AI Probability Circular Gauge & Telemetry Pill
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center,
-                    modifier = Modifier
-                        .padding(horizontal = 8.dp)
-                        .wrapContentWidth()
-                ) {
-                    // Neural Dial (Only Confidence & Label - Generous breathing room)
-                    Box(
-                        modifier = Modifier.size(84.dp),
-                        contentAlignment = Alignment.Center
+                if (FeatureFlags.AI_INSIGHTS_ENABLED) {
+                    // Central AI Probability Circular Gauge & Telemetry Pill
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center,
+                        modifier = Modifier
+                            .padding(horizontal = 8.dp)
+                            .wrapContentWidth()
                     ) {
-                        Canvas(modifier = Modifier.fillMaxSize()) {
-                            val strokeWidth = 3.5.dp.toPx()
-                            val diameter = size.minDimension - strokeWidth
-                            val topLeft = androidx.compose.ui.geometry.Offset(strokeWidth / 2f, strokeWidth / 2f)
-                            val arcSize = androidx.compose.ui.geometry.Size(diameter, diameter)
-
-                            // Background Track
-                            drawArc(
-                                color = Color(0xFF1A2942),
-                                startAngle = 0f,
-                                sweepAngle = 360f,
-                                useCenter = false,
-                                topLeft = topLeft,
-                                size = arcSize,
-                                style = Stroke(width = strokeWidth)
-                            )
-
-                            // Confidence Arc with Smooth Animated Sweep
-                            drawArc(
-                                brush = Brush.sweepGradient(
-                                    listOf(
-                                        MatchPickPalette.NeonEmerald,
-                                        MatchPickPalette.ElectricCyan,
-                                        MatchPickPalette.NeonEmerald
-                                    )
-                                ),
-                                startAngle = -90f,
-                                sweepAngle = animatedSweep,
-                                useCenter = false,
-                                topLeft = topLeft,
-                                size = arcSize,
-                                style = Stroke(width = strokeWidth, cap = StrokeCap.Round)
-                            )
-                        }
-
-                        Column(
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.Center,
-                            modifier = Modifier.padding(horizontal = 4.dp)
+                        // Neural Dial (Only Confidence & Label - Generous breathing room)
+                        Box(
+                            modifier = Modifier.size(84.dp),
+                            contentAlignment = Alignment.Center
                         ) {
-                            Text(
-                                text = stringResource(R.string.ai_confidence_title),
-                                fontSize = 7.5.sp,
-                                fontWeight = FontWeight.Bold,
-                                letterSpacing = 0.2.sp,
-                                color = MatchPickPalette.TextMuted,
-                                textAlign = TextAlign.Center,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                            Spacer(modifier = Modifier.height(1.dp))
-                            Text(
-                                text = stringResource(R.string.percentage_format, fixture.officialConfidence),
-                                fontSize = 17.5.sp,
-                                fontWeight = FontWeight.Black,
-                                color = MatchPickPalette.TextPrimary,
-                                textAlign = TextAlign.Center,
-                                maxLines = 1
-                            )
-                        }
-                    }
+                            Canvas(modifier = Modifier.fillMaxSize()) {
+                                val strokeWidth = 3.5.dp.toPx()
+                                val diameter = size.minDimension - strokeWidth
+                                val topLeft = androidx.compose.ui.geometry.Offset(strokeWidth / 2f, strokeWidth / 2f)
+                                val arcSize = androidx.compose.ui.geometry.Size(diameter, diameter)
 
-                    Spacer(modifier = Modifier.height(8.dp))
-
-                    // Dedicated, non-overlapping Tactical Pick Pill
-                    fixture.officialPick?.let { pick ->
-                        Surface(
-                            shape = RoundedCornerShape(8.dp),
-                            color = MatchPickPalette.EmeraldDeep,
-                            border = BorderStroke(0.6.dp, MatchPickPalette.NeonEmerald.copy(alpha = 0.45f))
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.5.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Icon(
-                                    painter = painterResource(R.drawable.ic_sparkle_pro),
-                                    contentDescription = null,
-                                    tint = MatchPickPalette.NeonEmerald,
-                                    modifier = Modifier.size(10.dp)
+                                // Background Track
+                                drawArc(
+                                    color = Color(0xFF1A2942),
+                                    startAngle = 0f,
+                                    sweepAngle = 360f,
+                                    useCenter = false,
+                                    topLeft = topLeft,
+                                    size = arcSize,
+                                    style = Stroke(width = strokeWidth)
                                 )
-                                Spacer(modifier = Modifier.width(4.dp))
+
+                                // Confidence Arc with Smooth Animated Sweep
+                                drawArc(
+                                    brush = Brush.sweepGradient(
+                                        listOf(
+                                            MatchPickPalette.NeonEmerald,
+                                            MatchPickPalette.ElectricCyan,
+                                            MatchPickPalette.NeonEmerald
+                                        )
+                                    ),
+                                    startAngle = -90f,
+                                    sweepAngle = animatedSweep,
+                                    useCenter = false,
+                                    topLeft = topLeft,
+                                    size = arcSize,
+                                    style = Stroke(width = strokeWidth, cap = StrokeCap.Round)
+                                )
+                            }
+
+                            Column(
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.Center,
+                                modifier = Modifier.padding(horizontal = 4.dp)
+                            ) {
                                 Text(
-                                    text = stringResource(R.string.pick_label, pick),
-                                    fontSize = 11.sp,
-                                    fontWeight = FontWeight.ExtraBold,
-                                    letterSpacing = 0.3.sp,
-                                    color = MatchPickPalette.NeonEmerald,
+                                    text = stringResource(R.string.ai_confidence_title),
+                                    fontSize = 7.5.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    letterSpacing = 0.2.sp,
+                                    color = MatchPickPalette.TextMuted,
+                                    textAlign = TextAlign.Center,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                                Spacer(modifier = Modifier.height(1.dp))
+                                Text(
+                                    text = stringResource(R.string.percentage_format, fixture.officialConfidence),
+                                    fontSize = 17.5.sp,
+                                    fontWeight = FontWeight.Black,
+                                    color = MatchPickPalette.TextPrimary,
+                                    textAlign = TextAlign.Center,
                                     maxLines = 1
                                 )
                             }
                         }
+
+                        Spacer(modifier = Modifier.height(8.dp))
+
+                        // Dedicated, non-overlapping Tactical Pick Pill
+                        fixture.officialPick?.let { pick ->
+                            Surface(
+                                shape = RoundedCornerShape(8.dp),
+                                color = MatchPickPalette.EmeraldDeep,
+                                border = BorderStroke(0.6.dp, MatchPickPalette.NeonEmerald.copy(alpha = 0.45f))
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.5.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Icon(
+                                        painter = painterResource(R.drawable.ic_sparkle_pro),
+                                        contentDescription = null,
+                                        tint = MatchPickPalette.NeonEmerald,
+                                        modifier = Modifier.size(10.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(4.dp))
+                                    Text(
+                                        text = stringResource(R.string.pick_label, pick),
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.ExtraBold,
+                                        letterSpacing = 0.3.sp,
+                                        color = MatchPickPalette.NeonEmerald,
+                                        maxLines = 1
+                                    )
+                                }
+                            }
+                        }
                     }
+                } else {
+                    Text(
+                        text = stringResource(R.string.versus),
+                        modifier = Modifier.padding(horizontal = 12.dp),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Black,
+                        color = MatchPickPalette.TextSecondary
+                    )
                 }
 
                 // Away Club
@@ -595,43 +608,45 @@ fun SpotlightDerbyHeroCard(
             Spacer(modifier = Modifier.height(12.dp))
 
             // Expandable / Tappable Telemetry Pill
-            Surface(
-                onClick = onOpenTelemetry,
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-                color = MatchPickPalette.SurfaceElevated,
-                border = BorderStroke(0.5.dp, MatchPickPalette.BorderSubtle)
-            ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+            if (FeatureFlags.AI_INSIGHTS_ENABLED) {
+                Surface(
+                    onClick = onOpenTelemetry,
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(12.dp),
+                    color = MatchPickPalette.SurfaceElevated,
+                    border = BorderStroke(0.5.dp, MatchPickPalette.BorderSubtle)
                 ) {
                     Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.AutoAwesome,
+                                contentDescription = null,
+                                tint = MatchPickPalette.NeonEmerald,
+                                modifier = Modifier.size(14.dp)
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(
+                                text = fixture.aiAnalysis.ifEmpty { stringResource(R.string.ai_telemetry_hint) },
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MatchPickPalette.TextSecondary,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
                         Icon(
-                            imageVector = Icons.Default.AutoAwesome,
+                            imageVector = Icons.Default.ChevronRight,
                             contentDescription = null,
-                            tint = MatchPickPalette.NeonEmerald,
-                            modifier = Modifier.size(14.dp)
-                        )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(
-                            text = fixture.aiAnalysis.ifEmpty { stringResource(R.string.ai_telemetry_hint) },
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MatchPickPalette.TextSecondary,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
+                            tint = MatchPickPalette.TextMuted,
+                            modifier = Modifier.size(16.dp)
                         )
                     }
-                    Icon(
-                        imageVector = Icons.Default.ChevronRight,
-                        contentDescription = null,
-                        tint = MatchPickPalette.TextMuted,
-                        modifier = Modifier.size(16.dp)
-                    )
                 }
             }
         }
@@ -685,12 +700,14 @@ private fun HeroTeamColumn(
             overflow = TextOverflow.Ellipsis,
             textAlign = TextAlign.Center
         )
-        Text(
-            text = stringResource(R.string.probability_label, probability),
-            style = MaterialTheme.typography.labelSmall,
-            color = MatchPickPalette.TextMuted,
-            fontSize = 11.sp
-        )
+        if (FeatureFlags.AI_INSIGHTS_ENABLED) {
+            Text(
+                text = stringResource(R.string.probability_label, probability),
+                style = MaterialTheme.typography.labelSmall,
+                color = MatchPickPalette.TextMuted,
+                fontSize = 11.sp
+            )
+        }
     }
 }
 
@@ -861,52 +878,54 @@ fun FixtureCard(
                 )
             }
 
-            // Minimal Footer: AI Insight & Crowd Sentiment
-            Spacer(modifier = Modifier.height(10.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                fixture.officialPick?.let { pick ->
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.weight(1f, fill = false)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.AutoAwesome,
-                            contentDescription = null,
-                            tint = MatchPickPalette.NeonEmerald,
-                            modifier = Modifier.size(12.dp)
-                        )
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text(
-                            text = stringResource(R.string.app_pick_badge, pick, fixture.officialConfidence),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MatchPickPalette.TextSecondary,
-                            fontSize = 11.sp,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
+            if (FeatureFlags.AI_INSIGHTS_ENABLED) {
+                // Minimal Footer: AI Insight & Crowd Sentiment
+                Spacer(modifier = Modifier.height(10.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    fixture.officialPick?.let { pick ->
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.weight(1f, fill = false)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.AutoAwesome,
+                                contentDescription = null,
+                                tint = MatchPickPalette.NeonEmerald,
+                                modifier = Modifier.size(12.dp)
+                            )
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text(
+                                text = stringResource(R.string.app_pick_badge, pick, fixture.officialConfidence),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MatchPickPalette.TextSecondary,
+                                fontSize = 11.sp,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
                     }
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = stringResource(R.string.tap_for_telemetry),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MatchPickPalette.TextMuted,
+                        fontSize = 10.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
                 }
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(
-                    text = stringResource(R.string.tap_for_telemetry),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MatchPickPalette.TextMuted,
-                    fontSize = 10.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+
+                Spacer(modifier = Modifier.height(6.dp))
+                CrowdVotesBar(
+                    home = fixture.votesHomePercent,
+                    draw = fixture.votesDrawPercent,
+                    away = fixture.votesAwayPercent
                 )
             }
-
-            Spacer(modifier = Modifier.height(6.dp))
-            CrowdVotesBar(
-                home = fixture.votesHomePercent,
-                draw = fixture.votesDrawPercent,
-                away = fixture.votesAwayPercent
-            )
         }
     }
 }
@@ -970,14 +989,16 @@ private fun OddsButton(
                 )
             }
             Spacer(modifier = Modifier.height(1.dp))
-            Text(
-                text = if (isSelected) stringResource(R.string.pick_selected) else stringResource(R.string.percentage_format, votePercent),
-                style = MaterialTheme.typography.labelSmall,
-                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                fontSize = 10.sp,
-                color = if (isSelected) MatchPickPalette.NeonEmerald else MatchPickPalette.TextMuted,
-                maxLines = 1
-            )
+            if (isSelected || FeatureFlags.AI_INSIGHTS_ENABLED) {
+                Text(
+                    text = if (isSelected) stringResource(R.string.pick_selected) else stringResource(R.string.percentage_format, votePercent),
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                    fontSize = 10.sp,
+                    color = if (isSelected) MatchPickPalette.NeonEmerald else MatchPickPalette.TextMuted,
+                    maxLines = 1
+                )
+            }
         }
     }
 }

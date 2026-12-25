@@ -111,8 +111,8 @@
     <string name="streak_boost_badge">%1$d SERİ • +10 XP BONUSU</string>
     <string name="btn_keep_dominating">DEVAM ET</string>
     <string name="celebration_default_title">DURDURULAMAZ SERİ!</string>
-    <string name="celebration_default_desc">Üst üste %1$d maç tahmin serisine ulaştın! Nöral analist sıralamasında hızla yükseliyorsun.</string>
-    <string name="syncing_telemetry_progress">NÖRAL TELEMETRİ SENKRONİZE EDİLİYOR • %%%1$d</string>
+    <string name="celebration_default_desc">%1$d maçlık doğru tahmin serisine ulaştın!</string>
+    <string name="syncing_telemetry_progress">YÜKLENİYOR • %%%1$d</string>
     <string name="auth_slogan">Tahmin Et. Yarış. Zirveye Yerleş.</string>
     <string name="btn_continue_google">Google ile Devam Et</string>
 
@@ -126,7 +126,7 @@
 
     <!-- 2026+ Spatial Arena & Neural Telemetry -->
     <string name="hero_match_of_the_day">GÜNÜN VİTRİN MAÇI • 2X SERİ BONUSU</string>
-    <string name="neural_radar_badge">NÖRAL RADAR 2026</string>
+    <string name="neural_radar_badge">MAÇ GÜNÜ</string>
     <string name="tactical_sheet_title">Nöral Maç Telemetrisi</string>
     <string name="metric_xg_advantage">xG Gol Beklentisi</string>
     <string name="metric_press_intensity">Pres Yoğunluğu</string>
