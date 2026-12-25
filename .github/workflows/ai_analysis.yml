@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: '0 6 * * 1,5' # Pazartesi ve Cuma 06:00 UTC (hafta içi ve hafta sonu maçları)
   workflow_dispatch:
+    inputs:
+      model:
+        description: 'Gemini model (boş: varsayılan)'
+        required: false
 
 permissions:
   contents: write
@@ -27,6 +31,7 @@ jobs:
       - name: Generate analyses
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ inputs.model }}
         run: python scripts/ai_generate.py
 
       - name: Commit analyses
