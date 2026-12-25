@@ -102,7 +102,8 @@ class FixtureRepository @Inject constructor(
                         votesHomePercent = (raw["votesHomePercent"] as? Number)?.toInt() ?: 45,
                         votesDrawPercent = (raw["votesDrawPercent"] as? Number)?.toInt() ?: 25,
                         votesAwayPercent = (raw["votesAwayPercent"] as? Number)?.toInt() ?: 30,
-                        aiAnalysis = raw["aiAnalysis"] as? String ?: ""
+                        aiAnalysis = raw["aiAnalysis"] as? String ?: "",
+                        aiAnalysisTr = raw["aiAnalysisTr"] as? String ?: ""
                     )
                 }
                 // REPLACE kullanıcının tahminini siliyordu -> XP tekrar kazanılabiliyordu. Mevcut tahminleri koru.

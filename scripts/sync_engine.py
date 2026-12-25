@@ -1,7 +1,6 @@
 import os
 import json
 import datetime
-import random
 import requests
 
 # ESPN public scoreboard leagues (returns full daily & multi-day schedules with team logos and venues)
@@ -24,46 +23,33 @@ SPORTSDB_LEAGUES = {
     '4332': {'code': 'seriea', 'name': 'Italian Serie A', 'country': 'IT'}
 }
 
-def calculate_ai_odds_and_preview(home_team, away_team, league_name):
-    seed_val = sum(ord(c) for c in (home_team + away_team))
-    rng = random.Random(seed_val)
+def load_ai_analysis(path=None):
+    """analysis/ai_analysis.json (haftalık Gemini çıktısı) -> {fixtureId: alanlar}. Hatalı kayıtlar atlanır."""
+    path = path or os.path.join(os.path.dirname(__file__), "..", "analysis", "ai_analysis.json")
+    try:
+        with open(path, encoding="utf-8-sig") as fh:
+            text = fh.read()
+        # Gemini cevabı kod bloğu veya açıklama ile gelebilir: yalnızca diziyi al
+        items = json.loads(text[text.index("["):text.rindex("]") + 1])
+    except Exception as e:
+        print(f"AI analysis file not used: {e}")
+        return {}
 
-    home_strength = rng.uniform(1.2, 2.5)
-    away_strength = rng.uniform(0.9, 2.2)
-
-    total = home_strength + away_strength + 1.0
-    prob_home = int((home_strength / total) * 100)
-    prob_away = int((away_strength / total) * 100)
-    prob_draw = 100 - prob_home - prob_away
-
-    if prob_home >= prob_away:
-        official_pick = "1"
-        confidence = min(88, max(68, prob_home + 18))
-    else:
-        official_pick = "2"
-        confidence = min(85, max(66, prob_away + 16))
-
-    odds_home = round(max(1.35, 100.0 / max(prob_home, 20)), 2)
-    odds_draw = round(max(2.80, 100.0 / max(prob_draw, 15)), 2)
-    odds_away = round(max(1.45, 100.0 / max(prob_away, 18)), 2)
-
-    analysis = (
-        f"{league_name} clash: {home_team} hosts {away_team}. "
-        f"Tactical telemetry models project {prob_home}% home win probability with an expected xG advantage. "
-        f"Key midfield transitions and high pressing will define the outcome."
-    )
-
-    return {
-        'officialPick': official_pick,
-        'officialConfidence': confidence,
-        'oddsHome': float(odds_home),
-        'oddsDraw': float(odds_draw),
-        'oddsAway': float(odds_away),
-        'votesHomePercent': prob_home,
-        'votesDrawPercent': prob_draw,
-        'votesAwayPercent': prob_away,
-        'aiAnalysis': analysis
-    }
+    analyses = {}
+    for item in items:
+        try:
+            if item["pick"] not in ("1", "X", "2") or not (item["en"] and item["tr"]):
+                raise ValueError("bad pick or empty text")
+            analyses[str(item["id"])] = {
+                'officialPick': item["pick"],
+                'officialConfidence': max(0, min(100, int(item["confidence"]))),
+                'aiAnalysis': str(item["en"]),
+                'aiAnalysisTr': str(item["tr"])
+            }
+        except Exception as e:
+            print(f"Skipped AI analysis entry: {e}")
+    print(f"Loaded {len(analyses)} AI analyses.")
+    return analyses
 
 def parse_iso_timestamp(ts_str):
     if not ts_str:
@@ -122,7 +108,6 @@ def fetch_espn_fixtures_for_dates(date_offsets=(0, 1, 2, 3, 4)):
 
                     seen_ids.add(ev_id)
                     venue = (comp.get('venue') or {}).get('fullName') or 'Main Stadium'
-                    ai_metrics = calculate_ai_odds_and_preview(home_name, away_name, cfg['name'])
 
                     is_locked = completed or (state != 'pre')
                     result_pick = None
@@ -149,7 +134,6 @@ def fetch_espn_fixtures_for_dates(date_offsets=(0, 1, 2, 3, 4)):
                         'isLocked': is_locked,
                         'status': 'FINISHED' if completed else ('LIVE' if state == 'in' else 'SCHEDULED'),
                         'result_pick': result_pick,
-                        **ai_metrics
                     }
                     fixtures.append(fixture_dict)
             except Exception as e:
@@ -178,7 +162,6 @@ def fetch_fallback_sportsdb_fixtures():
                     home_name = ev.get('strHomeTeam') or 'Home'
                     away_name = ev.get('strAwayTeam') or 'Away'
                     timestamp = parse_iso_timestamp(ev.get('strTimestamp'))
-                    ai_metrics = calculate_ai_odds_and_preview(home_name, away_name, cfg['name'])
 
                     fixture_dict = {
                         'id': f"real_{ev_id}",
@@ -193,7 +176,6 @@ def fetch_fallback_sportsdb_fixtures():
                         'matchTimestamp': timestamp,
                         'userPick': None,
                         'isLocked': False,
-                        **ai_metrics
                     }
                     fixtures.append(fixture_dict)
         except Exception as e:
@@ -212,6 +194,10 @@ def main():
     fixtures = [f for f in all_fixtures if not (f['status'] == 'FINISHED' and f['matchTimestamp'] < cutoff_past)]
     if not fixtures:
         fixtures = fetch_fallback_sportsdb_fixtures()
+
+    analyses = load_ai_analysis()
+    for f in fixtures:
+        f.update(analyses.get(f['id'], {}))
 
     # Build a diverse daily bundle: include all of today's & tomorrow's matches, plus top domestic league matches across the week
     by_league = {}

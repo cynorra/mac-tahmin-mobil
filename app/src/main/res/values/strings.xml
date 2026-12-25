@@ -55,7 +55,7 @@
 
     <!-- VIP / App Picks -->
     <string name="vip_header_title">VIP Pro Predictions</string>
-    <string name="vip_header_subtitle">Curated high-confidence match insights powered by neural analytics.</string>
+    <string name="vip_header_subtitle">Weekly AI match analyses made with Gemini. For entertainment only, not betting advice.</string>
     <string name="hot_pick_badge">HOT PICK</string>
     <string name="rewarded_unlock_pick">Watch Ad to Unlock Pro Pick</string>
     <string name="vip_unlocked_badge">PRO UNLOCKED</string>
@@ -145,8 +145,8 @@
     <string name="feed_empty_desc">Be the first analyst to share your match predictions and tactical insights below.</string>
     <string name="leaderboard_empty_title">Standings Reset for Matchday</string>
     <string name="leaderboard_empty_desc">Submit your match predictions to claim your spot on the global podium!</string>
-    <string name="vip_empty_title">AI Telemetry In Progress</string>
-    <string name="vip_empty_desc">Curated high-confidence match insights are being synthesized for today\'s fixtures.</string>
+    <string name="vip_empty_title">No analyses yet</string>
+    <string name="vip_empty_desc">This week\'s AI analyses will appear here soon.</string>
 
     <!-- Prediction Status & Anti-Exploit Feedback -->
     <string name="prediction_saved_title">Prediction Recorded</string>

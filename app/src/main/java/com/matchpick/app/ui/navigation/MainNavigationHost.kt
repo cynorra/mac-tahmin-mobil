@@ -1,6 +1,5 @@
 package com.matchpick.app.ui.navigation
 
-import com.matchpick.app.core.FeatureFlags
 import android.app.Activity
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -96,9 +95,17 @@ fun MainNavigationHost(
     val initialUnlocked = remember { prefs.getStringSet("unlocked_vip_picks", emptySet())?.toSet() ?: emptySet() }
     var unlockedPickIds by remember { mutableStateOf(initialUnlocked) }
 
-    val officialPicks = remember(predictState.fixtures, unlockedPickIds) {
+    var isNotificationsEnabled by remember { mutableStateOf(true) }
+    var currentLanguage by remember {
+        mutableStateOf(
+            prefs.getString("pref_language", null)
+                ?: if (java.util.Locale.getDefault().language.startsWith("en", ignoreCase = true)) "en" else "tr"
+        )
+    }
+
+    val officialPicks = remember(predictState.fixtures, unlockedPickIds, currentLanguage) {
         predictState.fixtures
-            .filter { it.officialPick != null }
+            .filter { it.officialPick != null && it.aiAnalysis.isNotBlank() }
             .mapIndexed { index, fixture ->
                 val pickLabel = when (fixture.officialPick) {
                     "1" -> "${fixture.homeTeamName} (1)"
@@ -116,25 +123,17 @@ fun MainNavigationHost(
                     awayTeam = fixture.awayTeamName,
                     awayLogo = fixture.awayTeamLogo,
                     recommendedPick = pickLabel,
-                    confidenceRate = fixture.officialConfidence.coerceIn(60, 95),
-                    analysisReason = if (fixture.aiAnalysis.isNotBlank()) fixture.aiAnalysis else "${fixture.leagueName} high-confidence tactical pick.",
+                    confidenceRate = fixture.officialConfidence,
+                    analysisReason = if (currentLanguage == "tr") fixture.aiAnalysisTr.ifBlank { fixture.aiAnalysis } else fixture.aiAnalysis,
                     isVipLocked = isLocked
                 )
             }
     }
 
-    var isNotificationsEnabled by remember { mutableStateOf(true) }
-    var currentLanguage by remember {
-        mutableStateOf(
-            prefs.getString("pref_language", null)
-                ?: if (java.util.Locale.getDefault().language.startsWith("en", ignoreCase = true)) "en" else "tr"
-        )
-    }
-
-    val items = listOfNotNull(
+    val items = listOf(
         Screen.Predict,
         Screen.Feed,
-        Screen.Official.takeIf { FeatureFlags.AI_INSIGHTS_ENABLED },
+        Screen.Official,
         Screen.Leaderboard,
         Screen.Profile
     )

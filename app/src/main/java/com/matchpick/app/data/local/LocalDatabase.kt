@@ -25,7 +25,8 @@ data class FixtureEntity(
     val votesHomePercent: Int = 48,
     val votesDrawPercent: Int = 26,
     val votesAwayPercent: Int = 26,
-    val aiAnalysis: String = ""
+    val aiAnalysis: String = "",
+    val aiAnalysisTr: String = ""
 )
 
 @Dao
@@ -61,7 +62,7 @@ interface FixtureDao {
     suspend fun getUserPredictionCount(): Int
 }
 
-@Database(entities = [FixtureEntity::class], version = 2, exportSchema = false)
+@Database(entities = [FixtureEntity::class], version = 3, exportSchema = false)
 abstract class MatchPickDatabase : RoomDatabase() {
     abstract fun fixtureDao(): FixtureDao
 }

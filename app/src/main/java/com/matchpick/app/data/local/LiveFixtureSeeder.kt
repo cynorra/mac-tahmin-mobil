@@ -50,7 +50,8 @@ class LiveFixtureSeeder @Inject constructor(
                         votesHomePercent = obj.optInt("votesHomePercent", 45),
                         votesDrawPercent = obj.optInt("votesDrawPercent", 25),
                         votesAwayPercent = obj.optInt("votesAwayPercent", 30),
-                        aiAnalysis = obj.optString("aiAnalysis", "")
+                        aiAnalysis = obj.optString("aiAnalysis", ""),
+                        aiAnalysisTr = obj.optString("aiAnalysisTr", "")
                     )
                 )
             }

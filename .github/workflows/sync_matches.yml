@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: '0 8,13,17,22 * * *' # UTC saatleri (Her gün 4 periyot)
   workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths: [ 'analysis/ai_analysis.json' ]
 
 jobs:
   sync_and_calculate:
