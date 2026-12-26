@@ -6,12 +6,24 @@ import requests
 # ESPN public scoreboard leagues (returns full daily & multi-day schedules with team logos and venues)
 ESPN_LEAGUES = [
     {'slug': 'uefa.champions', 'code': 'ucl', 'name': 'UEFA Champions League', 'country': 'EU'},
-    {'slug': 'uefa.europa', 'code': 'ucl', 'name': 'UEFA Europa League', 'country': 'EU'},
-    {'slug': 'eng.1', 'code': 'epl', 'name': 'Premier League', 'country': 'GB'},
-    {'slug': 'esp.1', 'code': 'laliga', 'name': 'La Liga EA Sports', 'country': 'ES'},
+    {'slug': 'uefa.europa', 'code': 'uel', 'name': 'UEFA Europa League', 'country': 'EU'},
     {'slug': 'tur.1', 'code': 'superlig', 'name': 'Trendyol Süper Lig', 'country': 'TR'},
+    {'slug': 'eng.1', 'code': 'epl', 'name': 'Premier League', 'country': 'GB'},
+    {'slug': 'eng.2', 'code': 'championship', 'name': 'EFL Championship', 'country': 'GB'},
+    {'slug': 'esp.1', 'code': 'laliga', 'name': 'La Liga EA Sports', 'country': 'ES'},
     {'slug': 'ger.1', 'code': 'bundesliga', 'name': 'German Bundesliga', 'country': 'DE'},
     {'slug': 'ita.1', 'code': 'seriea', 'name': 'Italian Serie A', 'country': 'IT'},
+    {'slug': 'fra.1', 'code': 'ligue1', 'name': 'Ligue 1', 'country': 'FR'},
+    {'slug': 'ned.1', 'code': 'eredivisie', 'name': 'Eredivisie', 'country': 'NL'},
+    {'slug': 'por.1', 'code': 'primeira', 'name': 'Primeira Liga', 'country': 'PT'},
+    {'slug': 'bel.1', 'code': 'proleague', 'name': 'Belgian Pro League', 'country': 'BE'},
+    {'slug': 'sco.1', 'code': 'scotprem', 'name': 'Scottish Premiership', 'country': 'SC'},
+    {'slug': 'gre.1', 'code': 'greek', 'name': 'Greek Super League', 'country': 'GR'},
+    {'slug': 'usa.1', 'code': 'mls', 'name': 'MLS', 'country': 'US'},
+    {'slug': 'mex.1', 'code': 'ligamx', 'name': 'Liga MX', 'country': 'MX'},
+    {'slug': 'bra.1', 'code': 'brasileirao', 'name': 'Brasileirão', 'country': 'BR'},
+    {'slug': 'arg.1', 'code': 'argentina', 'name': 'Liga Argentina', 'country': 'AR'},
+    {'slug': 'ksa.1', 'code': 'saudi', 'name': 'Saudi Pro League', 'country': 'SA'},
 ]
 
 # Fallback TheSportsDB league IDs
@@ -63,21 +75,23 @@ def parse_iso_timestamp(ts_str):
     except Exception:
         return int(datetime.datetime.now(datetime.timezone.utc).timestamp()) + 7200
 
-def fetch_espn_fixtures_for_dates(date_offsets=(0, 1, 2, 3, 4)):
+def fetch_espn_fixtures(days_back=3, days_ahead=35):
+    """Her lig için ay bazlı sorgu: kış arasındaki ligin ilk maçı da listeye girer."""
     fixtures = []
     seen_ids = set()
     headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
     now_utc = datetime.datetime.now(datetime.timezone.utc)
+    first = now_utc - datetime.timedelta(days=days_back)
+    last = now_utc + datetime.timedelta(days=days_ahead)
+    months = sorted({(first + datetime.timedelta(days=i)).strftime("%Y%m") for i in range((last - first).days + 1)})
 
-    for offset in date_offsets:
-        target_dt = now_utc + datetime.timedelta(days=offset)
-        date_param = target_dt.strftime("%Y%m%d")
-
+    for month in months:
         for cfg in ESPN_LEAGUES:
-            url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{cfg['slug']}/scoreboard?dates={date_param}"
+            url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{cfg['slug']}/scoreboard?limit=300&dates={month}"
             try:
-                res = requests.get(url, headers=headers, timeout=10)
+                res = requests.get(url, headers=headers, timeout=15)
                 if res.status_code != 200:
+                    print(f"ESPN {cfg['slug']} {month}: HTTP {res.status_code}")
                     continue
                 events = res.json().get('events') or []
                 for ev in events:
@@ -106,6 +120,8 @@ def fetch_espn_fixtures_for_dates(date_offsets=(0, 1, 2, 3, 4)):
                     state = status_type.get('state', 'pre')
                     completed = bool(status_type.get('completed', False))
 
+                    if not first.timestamp() <= timestamp <= last.timestamp():
+                        continue
                     seen_ids.add(ev_id)
                     venue = (comp.get('venue') or {}).get('fullName') or 'Main Stadium'
 
@@ -137,7 +153,7 @@ def fetch_espn_fixtures_for_dates(date_offsets=(0, 1, 2, 3, 4)):
                     }
                     fixtures.append(fixture_dict)
             except Exception as e:
-                print(f"ESPN fetch warning ({cfg['name']} - {date_param}): {e}")
+                print(f"ESPN fetch warning ({cfg['name']} - {month}): {e}")
 
     fixtures.sort(key=lambda x: x['matchTimestamp'])
     return fixtures
@@ -185,7 +201,7 @@ def fetch_fallback_sportsdb_fixtures():
 
 def main():
     # Geçmiş günler de çekilir: son çalışmadan sonra biten maçlar da puanlanabilsin
-    all_fixtures = fetch_espn_fixtures_for_dates(date_offsets=(-3, -2, -1, 0, 1, 2, 3, 4))
+    all_fixtures = fetch_espn_fixtures()
     results = {
         f['id']: {'result': f['result_pick'], 'kickoff': f['matchTimestamp']}
         for f in all_fixtures if f.get('status') == 'FINISHED' and f.get('result_pick')
@@ -199,16 +215,14 @@ def main():
     for f in fixtures:
         f.update(analyses.get(f['id'], {}))
 
-    # Build a diverse daily bundle: include all of today's & tomorrow's matches, plus top domestic league matches across the week
+    # Her ligden en yakın maçlar (Firestore belgesi 1 MB sınırının çok altında kalır)
     by_league = {}
     for f in fixtures:
         by_league.setdefault(f['leagueId'], []).append(f)
 
     balanced = []
-    # Guarantee up to 8 fixtures from each domestic league (superlig, epl, laliga, bundesliga, seriea) and up to 18 from ucl/uel
-    caps = {'superlig': 8, 'epl': 8, 'laliga': 8, 'bundesliga': 8, 'seriea': 8, 'ucl': 18}
     for lg, items in by_league.items():
-        balanced.extend(items[:caps.get(lg, 8)])
+        balanced.extend(items[:18 if lg in ('ucl', 'uel') else 10])
 
     balanced.sort(key=lambda x: x['matchTimestamp'])
     fixtures = balanced
