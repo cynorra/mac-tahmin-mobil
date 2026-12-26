@@ -72,6 +72,7 @@ class RewardedAdController(private val context: Context) {
     private var pendingActivity: Activity? = null
     private var pendingOnReward: (() -> Unit)? = null
     private var pendingOnFailed: ((String) -> Unit)? = null
+    private var pendingOnShown: (() -> Unit)? = null
     private val mainHandler = android.os.Handler(android.os.Looper.getMainLooper())
     private var pendingTimeoutRunnable: Runnable? = null
 
@@ -126,6 +127,8 @@ class RewardedAdController(private val context: Context) {
                         pendingOnReward = null
                         pendingOnFailed = null
                         rewardedAd = null
+                        pendingOnShown?.invoke()
+                        pendingOnShown = null
                         ad.show(act) { rewardItem ->
                             android.util.Log.d("GoogleAdsAnalytics", "🏆 [REWARD] Rewarded ad reward earned: ${rewardItem.amount} ${rewardItem.type}")
                             rewardCb()
@@ -156,6 +159,7 @@ class RewardedAdController(private val context: Context) {
         activity: Activity,
         onLoadingStarted: () -> Unit,
         onFailed: (String) -> Unit,
+        onAdShown: () -> Unit,
         onRewardEarned: () -> Unit
     ) {
         val currentAd = rewardedAd
@@ -170,6 +174,7 @@ class RewardedAdController(private val context: Context) {
             pendingActivity = activity
             pendingOnReward = onRewardEarned
             pendingOnFailed = onFailed
+            pendingOnShown = onAdShown
             onLoadingStarted()
 
             // 10 second timeout fallback
@@ -330,6 +335,7 @@ fun OfficialPicksScreen(
                                         durationMs = 4500L
                                     )
                                 },
+                                onAdShown = { loadingPickId = null },
                                 onRewardEarned = {
                                     loadingPickId = null
                                     onUnlockPick(pickItem.fixtureId)
