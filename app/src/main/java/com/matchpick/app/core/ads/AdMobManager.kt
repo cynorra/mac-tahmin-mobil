@@ -5,13 +5,17 @@ import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.Alignment
+import androidx.compose.runtime.key
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
 import com.google.android.gms.ads.*
@@ -139,8 +143,16 @@ fun AdaptiveBannerAd(
     adUnitId: String,
     modifier: Modifier = Modifier
 ) {
+    // Size the ad to the space it really has. Sizing it to the screen width inside a
+    // padded list squeezes the ad frame, which AdMob treats as modified ad code.
+    BoxWithConstraints(modifier = modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        SizedBannerAd(adUnitId = adUnitId, widthDp = maxWidth.value.toInt())
+    }
+}
+
+@Composable
+private fun SizedBannerAd(adUnitId: String, widthDp: Int) {
     val context = LocalContext.current
-    val widthDp = LocalConfiguration.current.screenWidthDp
     val consentReady by AdMobManager.consentReady.collectAsState()
     val adView = remember(adUnitId, widthDp) {
         AdView(context).apply {
@@ -166,5 +178,8 @@ fun AdaptiveBannerAd(
     }
     DisposableEffect(adView) { onDispose { adView.destroy() } }
 
-    AndroidView(modifier = modifier.fillMaxWidth(), factory = { adView })
+    val size = adView.adSize ?: return
+    key(adView) {
+        AndroidView(modifier = Modifier.size(size.width.dp, size.height.dp), factory = { adView })
+    }
 }
