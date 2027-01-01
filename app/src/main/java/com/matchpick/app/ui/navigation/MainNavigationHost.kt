@@ -9,8 +9,6 @@ import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -276,6 +274,8 @@ fun MainNavigationHost(
                 navController = navController,
                 startDestination = Screen.Predict.route,
                 modifier = modifier.padding(innerPadding),
+                // No scale in these transitions: screens hold banner ads, and scaling
+                // them resizes the ad frame (AdMob "modified ad code").
                 enterTransition = {
                     val fromIdx = routeOrder[initialState.destination.route] ?: 0
                     val toIdx = routeOrder[targetState.destination.route] ?: 0
@@ -290,9 +290,6 @@ fun MainNavigationHost(
                         initialOffset = { it / 6 }
                     ) + fadeIn(
                         animationSpec = tween(280, easing = FastOutSlowInEasing)
-                    ) + scaleIn(
-                        initialScale = 0.96f,
-                        animationSpec = tween(320, easing = FastOutSlowInEasing)
                     )
                 },
                 exitTransition = {
@@ -309,9 +306,6 @@ fun MainNavigationHost(
                         targetOffset = { it / 7 }
                     ) + fadeOut(
                         animationSpec = tween(220, easing = FastOutSlowInEasing)
-                    ) + scaleOut(
-                        targetScale = 0.96f,
-                        animationSpec = tween(260, easing = FastOutSlowInEasing)
                     )
                 }
             ) {

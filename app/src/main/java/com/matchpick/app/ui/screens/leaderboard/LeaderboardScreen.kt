@@ -1,5 +1,7 @@
 package com.matchpick.app.ui.screens.leaderboard
 
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -258,7 +260,8 @@ fun LeaderboardScreen(
                     }
 
                     Column(
-                        modifier = Modifier.weight(0.85f).fillMaxHeight(),
+                        // Scrolls so a short (landscape) window never squeezes the banner.
+                        modifier = Modifier.weight(0.85f).fillMaxHeight().verticalScroll(rememberScrollState()),
                         verticalArrangement = Arrangement.spacedBy(14.dp)
                     ) {
                         ReferralHubCard(

@@ -146,7 +146,10 @@ fun AdaptiveBannerAd(
     // Size the ad to the space it really has. Sizing it to the screen width inside a
     // padded list squeezes the ad frame, which AdMob treats as modified ad code.
     BoxWithConstraints(modifier = modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-        SizedBannerAd(adUnitId = adUnitId, widthDp = maxWidth.value.toInt())
+        // Below the standard 320dp banner width creatives get squeezed, so show none.
+        if (maxWidth >= 320.dp) {
+            SizedBannerAd(adUnitId = adUnitId, widthDp = maxWidth.value.toInt())
+        }
     }
 }
 
